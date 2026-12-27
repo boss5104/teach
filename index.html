@@ -1618,7 +1618,7 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],
 const KEY='suansanuk-v1';
 /* บันทึกเฉพาะเพื่อนที่เลือก สติกเกอร์ จำนวนครั้งที่เห็น/พูดคำ และการตั้งค่า ไม่มีข้อมูลส่วนตัว */
 /* say = จำนวนครั้งที่พูดได้/ยังไม่ได้ของแต่ละคำ {o,m,h,l,t} ไม่เก็บเสียงและไม่เก็บข้อความที่เด็กพูด */
-const SET0={strict:2,relax:true,style:'buddy',speed:1,vth:'',ven:'',heard:true,clap:false,look:'real',clip:true};
+const SET0={strict:2,relax:true,style:'buddy',speed:1,vth:'',ven:'',heard:true,clap:false,look:'real',clip:true,man:false};
 const Store={d:{buddy:null,stickers:[],seen:{},micOk:false,say:{},set:{...SET0}},
   load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&typeof j==='object')Object.assign(this.d,j);if(!Array.isArray(this.d.stickers))this.d.stickers=[];for(const k of['seen','say'])if(!this.d[k]||typeof this.d[k]!=='object')this.d[k]={};this.d.set={...SET0,...(this.d.set||{})}}catch(e){}},
   save(){try{localStorage.setItem(KEY,JSON.stringify(this.d))}catch(e){}}};
@@ -1626,7 +1626,7 @@ Store.load();
 /* แบบภาพที่เลือกไว้ในเครื่องนี้ */
 const LOOKN={real:'ภาพเสมือนจริง',photo:'ภาพถ่ายจริง'};
 if(!LOOKN[Store.d.set.look])Store.d.set.look='real';lookNow=Store.d.set.look;
-const S={buddy:Store.d.buddy&&BUDDIES[Store.d.buddy]?Store.d.buddy:'rabbit',grade:1,lang:'th',cat:null,sound:true,classMode:true,manual:false,rounds:0,warned:{}};
+const S={buddy:Store.d.buddy&&BUDDIES[Store.d.buddy]?Store.d.buddy:'rabbit',grade:1,lang:'th',cat:null,sound:true,classMode:true,manual:!!Store.d.set.man,rounds:0,warned:{}};
 
 /* ---------- เสียงพูด (speechSynthesis) : เลือกเสียงที่เป็นธรรมชาติที่สุดของเครื่อง และเลือกเองได้หลายเสียง ---------- */
 const synth=window.speechSynthesis||null;
@@ -2845,7 +2845,7 @@ function editWord(k,w,done){
     $('#upB',d).onclick=()=>$('#upF',d).click();
     $('#upF',d).onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;err('กำลังย่อรูป');try{const u=await shrink(f),id=uid(),ok=await Photos.put(id,u);setP('img:'+id);fresh='img:'+id;if(!ok)err('เบราว์เซอร์นี้เก็บรูปถาวรไม่ได้ (เช่น โหมดส่วนตัว) รูปจะหายเมื่อปิดหน้า')}catch(x){err(x.message||'เปิดรูปนี้ไม่ได้')}};
     const gl=$('#gal',d);$('#galB',d).onclick=()=>{gl.hidden=!gl.hidden;if(gl.childElementCount)return;
-      for(const g of GAL){const b=btn('',`<img src="img/${emoKey(g)}.webp" alt="" loading="lazy" width="50" height="50" style="width:100%;height:100%;pointer-events:none">`,g);b.onclick=()=>{setP(g);$$('button',gl).forEach(z=>z.setAttribute('aria-pressed',z===b))};gl.append(b)}
+      for(const g of GAL){const b=btn('',`<img src="${lookUrl(g)||`img/${emoKey(g)}.webp`}" alt="" loading="lazy" width="50" height="50" style="width:100%;height:100%;pointer-events:none" onerror="this.onerror=null;this.src='img/${emoKey(g)}.webp'">`,g);b.onclick=()=>{setP(g);$$('button',gl).forEach(z=>z.setAttribute('aria-pressed',z===b))};gl.append(b)}
       for(const a of Object.keys(ART).filter(z=>!/^(n\d+|hole0|familyAll)$/.test(z))){const b=btn('',pic('@'+a),a);b.onclick=()=>{setP('@'+a);$$('button',gl).forEach(z=>z.setAttribute('aria-pressed',z===b))};gl.append(b)}};
     d.saveW=()=>{const W=txt($('#fW',d).value,40),M=txt($('#fM',d).value,60),Y=txt($('#fS',d).value,60),A=txtList($('#fA',d).value);
       if(!W)return err('พิมพ์คำก่อนนะ');if(th_?!/[ก-ฮ]/.test(W):!/[a-z]/i.test(W))return err(th_?'หมวดนี้ใช้คำภาษาไทย':'หมวดนี้ใช้คำภาษาอังกฤษ');
@@ -2874,7 +2874,7 @@ function tabVideo(p,c){
 const pressed=(host,sel,on)=>$$(sel,host).forEach(b=>b.setAttribute('aria-pressed',on(b)));
 const DEMO_EN='Hello! This is an apple. Can you say it?',clipOk=l=>Clips.has(l==='th'?th(SAY.demo[0]):en(DEMO_EN));
 function tabVoice(p){TTS.scan();
-  p.innerHTML=`<h2>เสียงพูด</h2>${Clips.ids.size?`<label class="set"><span>ใช้เสียงครูที่บันทึกไว้ในเว็บ (แนะนำ) <small class="sub2">พูดเป็นประโยคเหมือนคน และเสียงเหมือนกันทุกเครื่อง</small></span><input type="checkbox" id="vC" ${Store.d.set.clip!==false?'checked':''}></label>`:''}<p class="sub2">${Clips.ids.size?'ตัวเลือกด้านล่างใช้กับเสียงของเครื่อง ซึ่งจะพูดแทนเฉพาะคำที่ครูเพิ่มเอง หรือเมื่อปิดเสียงที่บันทึกไว้ ':''}จำนวนเสียงของเครื่องต่างกันไปในแต่ละเครื่อง เสียงที่มีป้าย “เป็นธรรมชาติ” จะฟังเหมือนคนที่สุด</p><h3>บุคลิกเสียง</h3><div class="opt" id="vS"></div><h3>ความเร็ว</h3><div class="opt" id="vR"></div><div id="vT"></div><div id="vE"></div><h3>เพิ่มเสียงที่ดีขึ้น (ฟรี)</h3><ul class="sub2" style="padding-left:20px;margin:0"><li><b>iPad / iPhone:</b> การตั้งค่า › การช่วยการเข้าถึง › เนื้อหาที่พูด (หรือ อ่านและพูด) › เสียง แล้วโหลดเสียงแบบคุณภาพสูง</li><li><b>Android:</b> ตั้งค่า › การแปลงข้อความเป็นคำพูด › ติดตั้งข้อมูลเสียง</li><li><b>Windows:</b> เปิดด้วย Microsoft Edge จะมีเสียงธรรมชาติภาษาไทยให้เลือกเมื่อต่ออินเทอร์เน็ต</li></ul>`;
+  p.innerHTML=`<h2>เสียงพูด</h2>${Clips.ids.size?`<label class="set"><span>ใช้เสียงครูที่บันทึกไว้ในเว็บ (แนะนำ) <small class="sub2">พูดเป็นประโยคเหมือนคน และเสียงเหมือนกันทุกเครื่อง เป็นเสียงที่สร้างด้วย AI ไม่ใช่เสียงของบุคคลจริง</small></span><input type="checkbox" id="vC" ${Store.d.set.clip!==false?'checked':''}></label>`:''}<p class="sub2">${Clips.ids.size?'ตัวเลือกด้านล่างใช้กับเสียงของเครื่อง ซึ่งจะพูดแทนเฉพาะคำที่ครูเพิ่มเอง หรือเมื่อปิดเสียงที่บันทึกไว้ ':''}จำนวนเสียงของเครื่องต่างกันไปในแต่ละเครื่อง เสียงที่มีป้าย “เป็นธรรมชาติ” จะฟังเหมือนคนที่สุด</p><h3>บุคลิกเสียง</h3><div class="opt" id="vS"></div><h3>ความเร็ว</h3><div class="opt" id="vR"></div><div id="vT"></div><div id="vE"></div><h3>เพิ่มเสียงที่ดีขึ้น (ฟรี)</h3><ul class="sub2" style="padding-left:20px;margin:0"><li><b>iPad / iPhone:</b> การตั้งค่า › การช่วยการเข้าถึง › เนื้อหาที่พูด (หรือ อ่านและพูด) › เสียง แล้วโหลดเสียงแบบคุณภาพสูง</li><li><b>Android:</b> ตั้งค่า › การแปลงข้อความเป็นคำพูด › ติดตั้งข้อมูลเสียง</li><li><b>Windows:</b> เปิดด้วย Microsoft Edge จะมีเสียงธรรมชาติภาษาไทยให้เลือกเมื่อต่ออินเทอร์เน็ต</li></ul>`;
   const st=Store.d.set,demo=l=>TTS.speak(l==='en'?[en(DEMO_EN)]:SAY.demo[0]);
   const vc=$('#vC',p);if(vc)vc.onchange=()=>{unlock();st.clip=vc.checked;Store.save();demo('th')};
   const vs=$('#vS',p);for(const k in STYLES){const b=btn('',`<svg viewBox="0 0 100 100" aria-hidden="true">${E_(STYLES[k].i)}</svg>${STYLES[k].n}`);b.dataset.v=k;b.onclick=()=>{unlock();st.style=k;Store.save();pressed(vs,'button',z=>z.dataset.v===st.style);demo('th')};vs.append(b)}pressed(vs,'button',z=>z.dataset.v===st.style);
@@ -2957,7 +2957,7 @@ function tabGen(p){TTS.scan();const v=l=>clipOk(l)?'พร้อม (เสี�
   <h3>วางไอคอนไว้บนหน้าจอ</h3><ul class="sub2" style="padding-left:20px;margin:0 0 14px"><li><b>iPad / iPhone:</b> เปิดด้วย Safari แตะปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”</li><li><b>Android:</b> เปิดด้วย Chrome แตะเมนู ⋮ แล้วเลือก “เพิ่มลงในหน้าจอหลัก”</li></ul>
   <p class="note">เว็บนี้ไม่ขอข้อมูลส่วนตัวและไม่บันทึกเสียง เก็บไว้ในเครื่องนี้เท่านั้น: สติกเกอร์ เพื่อนที่เลือก จำนวนครั้งที่เจอและพูดแต่ละคำ การตั้งค่า และคำ รูป ลิงก์วิดีโอที่ครูใส่เอง ระบบฟังเสียงเป็นของเบราว์เซอร์ อาจส่งเสียงไปแปลงเป็นข้อความทางอินเทอร์เน็ต ส่วนวิดีโอเล่นจาก YouTube</p>`;
   $('#sLook',p).append(lookPick());
-  $('#sClass',p).onchange=e=>{S.classMode=e.target.checked};$('#sMan',p).onchange=e=>{S.manual=e.target.checked};
+  $('#sClass',p).onchange=e=>{S.classMode=e.target.checked};$('#sMan',p).onchange=e=>{S.manual=Store.d.set.man=e.target.checked;Store.save()};
   $('#tTh',p).onclick=()=>{unlock();TTS.speak([ln_('demo')])};$('#tEn',p).onclick=()=>{unlock();TTS.speak([en(DEMO_EN)])};
   const f=$('#sFull',p);if(f)f.onclick=fullscreen;
   let arm=0;$('#sClr',p).onclick=e=>{if(!arm){arm=1;e.target.textContent='แตะอีกครั้งเพื่อยืนยัน';return}Store.d.stickers=[];Store.save();e.target.textContent='ล้างแล้ว';e.target.disabled=true}}
