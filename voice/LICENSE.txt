@@ -1,8 +1,4 @@
 These voices are synthetic (AI generated). They were designed from a text description and are not a recording or a copy of any real person.
 
-Thai clips (voice/th): synthesised with VoxCPM2 by OpenBMB, Apache License 2.0
+Thai and English clips (voice/th, voice/en): synthesised with VoxCPM2 by OpenBMB, Apache License 2.0
 https://github.com/OpenBMB/VoxCPM
-
-English clips (voice/en): synthesised with Kokoro-82M v1.0, voice "af_heart", Apache License 2.0
-https://github.com/hexgrad/kokoro
-Text to phonemes: misaki (Apache License 2.0)
