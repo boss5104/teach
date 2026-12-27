@@ -2006,13 +2006,20 @@ function sayUI(c,host,micHost){
   mic.onclick=()=>{unlock();box.push({t:'mic'})};c.repeat=()=>{box.push({t:'replay'})};sync();
   return{box,sync,mic,hear(t){hd.textContent=t&&Store.d.set.heard?'ได้ยิน: '+t.slice(0,40):''},snd(on){mic.classList.toggle('snd',!!on)},mode(m){if(m!=='listen')mic.classList.remove('snd');mic.classList.toggle('live',m==='listen');mic.classList.toggle('off',m==='model');mic.classList.toggle('call',m==='call');hear(m==='listen'||m==='call'||m==='manual');stage.dataset.mode=m}};
 }
+/* ขอเปิดไมค์: ถ้าหน้านี้ถูกห้ามใช้ไมค์อยู่แล้วตอบทันที ถ้าเบราว์เซอร์เงียบให้บอกผู้ใหญ่และมีทางข้าม ไม่ปล่อยจอว่าง */
+async function openMic(c){
+  const pol=document.permissionsPolicy||document.featurePolicy;
+  try{if(pol&&pol.allowsFeature&&!pol.allowsFeature('microphone'))return 'not-allowed'}catch(e){}
+  let box=null,skip;const skipped=new Promise(r=>skip=r);
+  const t=setTimeout(()=>dialog('<h2>สำหรับผู้ใหญ่: กำลังเปิดไมค์</h2><p>ถ้าเบราว์เซอร์ถาม ให้กด <b>อนุญาต</b> ถ้าไม่เห็นคำถาม ให้ผู้ใหญ่ช่วยตรวจแทนได้เลย</p>',[['ผู้ใหญ่ช่วยตรวจแทนไมค์','man']],d=>box=d).then(v=>{if(v)skip(v)}),1500);
+  const p=await Promise.race([Mic.prime(S.lang),skipped]);clearTimeout(t);if(box)box.fin();c.chk();return p}
 async function micProblem(c,code){
   const T={'not-allowed':['ยังใช้ไมค์ไม่ได้ เพราะไม่ได้รับอนุญาต','แตะปุ่ม “ลองเปิดไมค์อีกครั้ง” แล้วกดอนุญาต หรือเปิดสิทธิ์ไมโครโฟนให้เว็บนี้ในการตั้งค่าเบราว์เซอร์ (iPad ต้องเปิดการป้อนตามคำบอกที่ การตั้งค่า › ทั่วไป › แป้นพิมพ์ ด้วย)'],network:['ระบบฟังเสียงต้องใช้อินเทอร์เน็ต','ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'],unsupported:['เบราว์เซอร์นี้ไม่มีระบบฟังเสียงพูด','แนะนำ Safari บน iPad หรือ Chrome บนคอมพิวเตอร์และ Android'],'audio-capture':['ไม่พบไมโครโฟน หรือไมค์ถูกใช้งานอยู่','ปิดแอปอื่นที่ใช้ไมค์แล้วลองอีกครั้ง'],'language-not-supported':['เครื่องนี้ฟังภาษานี้ไม่ได้','ใช้ผู้ใหญ่ช่วยตรวจแทนได้']}[code==='service-not-allowed'?'not-allowed':code]||['ไมค์ยังไม่พร้อม','ลองอีกครั้งได้'];
   TTS.speak('เรียกผู้ใหญ่ มาช่วยหน่อยนะ');
   const acts=[['ผู้ใหญ่ช่วยตรวจแทนไมค์','man']];if(SR)acts.push(['ลองเปิดไมค์อีกครั้ง','again',1]);
   const r=await dialog(`<h2>สำหรับผู้ใหญ่: ${T[0]}</h2><p>${T[1]}</p><p>เด็กไม่ได้พูดผิด เล่นต่อได้ทันทีโดยให้ผู้ใหญ่ฟังแล้วกด “ผ่าน” หรือ “ลองใหม่”</p>`,acts);c.chk();
   if(r==='man'){S.manual=true;return}
-  const p=await Mic.prime(S.lang);c.chk();if(p==='ok'){S.manual=false;Store.d.micOk=true;Store.save()}else if(p!=='timeout')return micProblem(c,p);
+  const p=await openMic(c);if(p==='man'){S.manual=true;return}if(p==='ok'){S.manual=false;Store.d.micOk=true;Store.save()}else if(p!=='timeout')return micProblem(c,p);
 }
 async function micIntro(c){
   if(S.manual||S.classMode)return;
@@ -2021,7 +2028,7 @@ async function micIntro(c){
   TTS.speak('ให้ผู้ใหญ่ ช่วยแตะปุ่มให้หน่อยนะ');
   const r=await dialog(`<h2>สำหรับผู้ใหญ่: เกมนี้ฟังเสียงเด็กพูด</h2><p>เมื่อเบราว์เซอร์ถาม ให้กด <b>อนุญาต</b> ไมโครโฟน</p><p>เว็บนี้ไม่บันทึกเสียง แต่ระบบฟังเสียงของเบราว์เซอร์ (เช่น Apple หรือ Google) อาจส่งเสียงไปแปลงเป็นข้อความทางอินเทอร์เน็ต ถ้าไม่ต้องการ ให้เลือกผู้ใหญ่ช่วยตรวจแทน</p>`,[['เปิดไมค์','mic'],['ผู้ใหญ่ช่วยตรวจแทน','man',1]]);c.chk();
   if(r==='man'){S.manual=true;return}
-  const p=await Mic.prime(S.lang);c.chk();if(p==='ok'){Store.d.micOk=true;Store.save()}else if(p!=='timeout')await micProblem(c,p);
+  const p=await openMic(c);if(p==='man'){S.manual=true;return}if(p==='ok'){Store.d.micOk=true;Store.save()}else if(p!=='timeout')await micProblem(c,p);
 }
 /* จดผลรายคำไว้ในเครื่อง: o พูดได้ m ยังไม่ใช่ h ต้องช่วย l ครั้งล่าสุดพูดได้ไหม t วันที่ */
 function rec(w,k){if(!w.id||!w.cat)return;const r=Store.d.say[w.id]||(Store.d.say[w.id]={o:0,m:0,h:0,l:1,t:0});r[k]=(r[k]||0)+1;if(k!=='m')r.l=k==='o'?1:0;r.t=Math.floor(Date.now()/864e5);Store.save()}
