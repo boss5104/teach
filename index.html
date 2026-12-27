@@ -270,7 +270,7 @@ svg{display:block;overflow:visible}
  .big{height:88px}.say~.adult .pn{width:216px;border-radius:20px;padding:6px}.adult label{font-size:12px;min-height:30px}.adult .tg{min-height:44px;font-size:13px}
 }
 @media (min-width:700px) and (min-height:561px){.cue{top:-92px}}
-@media (max-width:480px){.cover{padding-bottom:78px}.stmic{gap:8px}.stmic .bud{display:none}.stmic .sub{flex:1 1 0;padding:4px 12px;font-size:19px}.adult .tg{flex:0 1 110px}.side{width:88px}.adult .jb{width:88px;min-height:88px;font-size:16px}.gear{font-size:15px}.starts{gap:12px}.start{width:100%;min-height:92px}.spot span{font-size:13px;padding:0 7px}.adult .tg{font-size:14px;padding:0 10px}.btns{gap:14px}}
+@media (max-width:480px){.cover{padding-bottom:18px}.stmic{gap:8px}.stmic .bud{display:none}.stmic .sub{flex:1 1 0;padding:4px 12px;font-size:19px}.adult .tg{flex:0 1 110px}.side{width:88px}.adult .jb{width:88px;min-height:88px;font-size:16px}.gear{font-size:15px}.starts{gap:12px}.start{width:100%;min-height:92px}.spot span{font-size:13px;padding:0 7px}.adult .tg{font-size:14px;padding:0 10px}.btns{gap:14px}}
 @media (max-width:480px){.say~.adult .pn{width:220px}.stmic .sub{flex:1 1 100%}.stmic .adult .tg{width:84px;font-size:13px;padding:0 6px}}
 @media (max-width:380px){#bGear{width:38px}}
 @media (prefers-reduced-motion:reduce){.eye,.i-swing,.i-twinkle,.hand{animation:none}.conf{display:none}}
@@ -515,6 +515,9 @@ svg{display:block;overflow:visible}
  .hd2{font-size:12px;top:calc(100% + 8px)}
 }
 @media (orientation:portrait) and (max-width:600px){.jig>.side,.mis>.side,.tor>.side{display:none}.say .hd2{left:auto;right:44%;transform:none}}
+.cover .gear.hold{inset:auto}
+@media (max-width:480px) and (max-height:600px){.cover{gap:8px}.cover h1{font-size:33px;line-height:1.3}.cover p{font-size:15px}.start{min-height:78px}.start svg{width:52px;height:52px}#bGear{width:52px}}
+@media (orientation:landscape) and (max-height:430px){.cover{gap:4px}.cover h1{font-size:36px;line-height:1.3}.cover p{font-size:15px;margin-top:.5em}.cover .parade{flex:0 1 74px;min-height:0;height:74px}.cover .parade>*{height:100%}.starts{flex-wrap:nowrap;gap:12px}.start{min-height:72px;padding:4px 18px 4px 10px;font-size:20px;white-space:nowrap}.start svg{width:44px;height:44px}}
 @media (max-width:480px),(max-height:560px){.games .cap{font-size:13px!important}.games .tile{padding:5px;border-radius:26px;border-width:4px}}
 @media (max-width:480px){#bGear{width:60px;height:60px;padding:0;justify-content:center}#bGear span:not(.emo){display:none}#bGear .emo{font-size:30px}.pick{grid-template-columns:1fr 1fr}.pick label:last-child{grid-column:1/-1}.ib{width:70px;height:70px;border-radius:25px}.ib svg{width:50px;height:50px}#bGear{font-size:13px;padding:0 10px}.dots i{transform:scale(.8)}.dots{gap:2px}.bt{border-radius:20px;border-width:3px}.gear{font-size:14px}.rh .bud .buddy{max-height:26vh}.wl{grid-template-columns:repeat(2,minmax(0,1fr))}.hw{grid-template-columns:52px minmax(0,1fr)}.hw .fx{grid-column:1/-1}.fair{display:none}}
 @media (prefers-reduced-motion:reduce){.cloud,.fair .spin,.fair .cab,.rays,.gbox,.scr,.parade .buddy,.tap .area .tile>.pic,.card>.pic{animation:none!important}}
@@ -1889,7 +1892,7 @@ function scr(cls){const e=div('scr '+cls);stage.append(e);return e}
 function mood(cls,ms){$$('.buddy').forEach(b=>{b.classList.remove('joy','soothe');void b.getBoundingClientRect();b.classList.add(cls);setTimeout(()=>b.classList.remove(cls),ms||1700)})}
 const hear=on=>$$('.buddy').forEach(b=>b.classList.toggle('hear',on));
 function fit(n,W,H,gap=16,max=999,min=88,odd=.84){let best={s:0,c:1,q:0};for(let c=1;c<=n;c++){const r=Math.ceil(n/c),s=Math.min(max,(W-gap*(c-1))/c,(H-gap*(r-1))/r),q=s*(n%c?odd:1);if(q>best.q+.5)best={s,c,q}}best.s=Math.floor(Math.max(best.s,min));return best}
-function layGrid(c,box,g,n,o={}){c.size(()=>{const f=fit(n,box.clientWidth-(o.px||0),box.clientHeight-(o.py||0),o.gap||18,o.max||340,88,o.odd||.84);g.style.gridTemplateColumns=`repeat(${f.c},${f.s}px)`;g.style.gridAutoRows=(f.s+(o.lab||0))+'px';g.style.gap=(o.gap||18)+'px'})}
+function layGrid(c,box,g,n,o={}){c.size(()=>{const f=fit(n,box.clientWidth-(o.px||0),box.clientHeight-(o.py||0),o.gap||18,o.max||340,innerWidth<340?72:88,o.odd||.84);g.style.gridTemplateColumns=`repeat(${f.c},${f.s}px)`;g.style.gridAutoRows=(f.s+(o.lab||0))+'px';g.style.gap=(o.gap||18)+'px'})}
 function confetti(n=34){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const b=div('conf');const col=['#e5342b','#ffd21f','#2fa84f','#2c86c9','#ff8fbf','#8a3fc2'];for(let i=0;i<n;i++){const s=document.createElement('i');s.style.cssText=`left:${rnd(100)}%;background:${col[i%6]};animation-duration:${1.3+Math.random()*1.1}s;animation-delay:${Math.random()*.3}s;--dx:${rnd(160)-80}px;--r:${rnd(900)-450}deg`;b.append(s)}app.append(b);setTimeout(()=>b.remove(),2900)}
 function mark(box,ok){$$('.mark',box).forEach(e=>e.remove());const m=div('mark '+(ok?'':'t'),ok?IC.check:IC.cross);box.append(m);setTimeout(()=>m.remove(),ok?1500:1300)}
 function handAt(el,box=stage){const h=div('hand',IC.hand),a=el.getBoundingClientRect(),b=box.getBoundingClientRect();h.style.left=a.left-b.left+a.width/2+'px';h.style.top=a.top-b.top+a.height*.62+'px';box.append(h);return h}
