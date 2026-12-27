@@ -1,0 +1,3 @@
+English clips (voice/en): synthesised with Kokoro-82M v1.0, voice "af_heart", Apache License 2.0
+https://github.com/hexgrad/kokoro
+Text to phonemes: misaki (Apache License 2.0)

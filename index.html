@@ -197,7 +197,7 @@ svg{display:block;overflow:visible}
 /* โรงหนัง */
 .theater{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
 .th{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;box-shadow:inset 0 0 0 10px #8a2433,0 8px 0 rgba(74,47,36,.2)}
-.th .bg{position:absolute;inset:0;width:100%;height:100%}
+.th .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cur{position:absolute;top:0;bottom:0;width:52%;background:repeating-linear-gradient(90deg,#b8283f 0 22px,#d03a52 22px 44px);z-index:9;transition:transform 1.1s ease-in-out}
 .cur.l{left:0}.cur.r{right:0}.th.op .cur.l{transform:translateX(-101%)}.th.op .cur.r{transform:translateX(101%)}
 .val{position:absolute;inset:0 0 auto 0;height:30px;z-index:10;background:radial-gradient(circle at 50% 0,#d03a52 60%,transparent 62%) 0 0/60px 30px}
@@ -314,6 +314,17 @@ svg{display:block;overflow:visible}
 #bGear{width:auto;height:52px;padding:0 16px;border-radius:26px;background:rgba(255,253,246,.88);font-size:15px;font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 4px 0 rgba(74,47,36,.18)}
 #bGear .emo,.gear .emo{font-size:22px}
 .gear{border-radius:28px;font-weight:700}.gear small{font-weight:500;opacity:.75;font-size:.82em}
+.look{display:flex;align-items:center;gap:8px;padding:7px 8px 7px 18px;border-radius:30px;background:rgba(255,253,246,.92);box-shadow:0 4px 0 rgba(74,47,36,.18),0 10px 16px -6px var(--deep);max-width:100%}
+.look b{font-size:17px;white-space:nowrap;margin-right:4px}
+.look button{display:flex;align-items:center;gap:8px;min-height:56px;padding:4px 16px 4px 8px;border-radius:24px;font-size:17px;font-weight:700;color:var(--ink,#4a2f24);background:transparent;border:3px solid transparent;white-space:nowrap}
+.look button img{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 3px 3px rgba(74,47,36,.3))}
+.look button[aria-pressed=true]{background:#fff;border-color:#ff8a5b;box-shadow:0 4px 0 #f3c9a4}
+.look button[aria-pressed=false]{opacity:.72}
+.pane .look{margin:0 0 18px;width:fit-content;background:#fff6e8;box-shadow:none}
+@media (max-width:480px){.look{padding:6px;width:100%;justify-content:center}.look b{display:none}.look button{flex:1 1 0;justify-content:center;font-size:15px;padding:4px 8px 4px 4px;gap:4px;min-height:52px}.look button img{width:38px;height:38px}}
+@media (orientation:landscape) and (max-height:430px){.look{padding:3px 6px 3px 16px}.look button{min-height:46px;font-size:16px}.look button img{width:36px;height:36px}}
+#bRef{--j:#5aa9e6;--k:#2f77b5;--l:#a3d3f7}
+#bRef.spin svg{animation:rfs .8s linear infinite}@keyframes rfs{to{transform:rotate(360deg)}}
 .toast{pointer-events:none;position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:70;background:#3a2447;color:#fff;border-radius:22px;padding:10px 22px;font-size:18px;font-weight:700;animation:in .2s;max-width:calc(100% - 32px);text-align:center}
 [data-scr=cover] .toast{bottom:auto;top:calc(var(--sat) + 22px)}
 /* การ์ดและแผ่นภาพ */
@@ -398,9 +409,9 @@ svg{display:block;overflow:visible}
 .gbox{width:min(56vmin,420px);aspect-ratio:1;animation:gshake 1.5s ease-in-out infinite}
 @keyframes gshake{0%,60%,100%{transform:none}66%,78%,90%{transform:rotate(-5deg)}72%,84%{transform:rotate(5deg)}}
 .night{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#3d4fa8,#7d86dd 55%,#6fae7a 56%,#3f8a58);touch-action:none;box-shadow:0 0 0 6px #fff,0 20px 26px -8px var(--deep);cursor:none}
-.night .pod{position:absolute}
+.night .pod{position:absolute}.nbg,.nbg>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .dark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle var(--r,120px) at var(--x,50%) var(--y,50%),rgba(255,240,170,.16) 0 68%,rgba(12,12,52,.72) 88%,rgba(10,10,46,.965) 100%);transition:opacity .5s}
-.torch{position:absolute;width:92px;height:92px;pointer-events:none;left:var(--x,50%);top:var(--y,50%);margin:26px 0 0 26px}
+.torch{position:absolute;width:calc(var(--r,120px)*.62);height:calc(var(--r,120px)*.62);pointer-events:none;left:var(--x,50%);top:var(--y,50%);margin:calc(var(--r,120px)*.56) 0 0 calc(var(--r,120px)*.56);filter:drop-shadow(0 6px 8px rgba(0,0,20,.5))}
 .night.lit .dark{opacity:0}
 .miss{position:absolute;inset:0;display:grid;grid-template:minmax(0,1.25fr) minmax(0,1fr)/minmax(0,1fr);gap:12px;place-items:center}
 .miss>div{width:100%;height:100%;display:grid;place-items:center}
@@ -408,7 +419,8 @@ svg{display:block;overflow:visible}
 .shut{position:absolute;inset:0;z-index:12;border-radius:36px;background:radial-gradient(circle at 50% 40%,#5b4aa8,#2b1f66);color:#fff;display:grid;place-items:center;align-content:center;gap:8px;font-weight:700;font-size:clamp(22px,4vmin,36px);animation:in .25s}
 .pz{position:absolute;touch-action:none;cursor:grab}
 .pz svg{width:100%;height:100%;overflow:visible}
-.pz.ok{pointer-events:none}
+/* แตะติดเฉพาะเนื้อชิ้นส่วนที่เห็น ขอบใสต้องไม่บังชิ้นข้างๆ */
+.pz,.pz *{pointer-events:none}.pz>svg>path:last-child{pointer-events:all}.pz.ok>svg>path:last-child{pointer-events:none}
 .board{position:absolute;border-radius:26px;background:rgba(255,255,255,.72);box-shadow:inset 0 6px 14px rgba(80,40,110,.3),0 0 0 7px #fff,0 18px 24px -4px var(--deep)}
 .board>.pic{opacity:.17}
 /* ---------- เสริมเกมใหม่ ---------- */
@@ -417,9 +429,9 @@ svg{display:block;overflow:visible}
 @keyframes capin{from{transform:translateX(-50%) scale(.6);opacity:0}}
 .miss.one{grid-template:minmax(0,1fr)/minmax(0,1fr)}.miss.one .bot{display:none}
 .miss .bot{border-radius:34px;background:rgba(255,255,255,.45)}
-.pod{border-radius:50%;padding:9%;background:radial-gradient(circle at 50% 36%,#fff 0 46%,var(--t,#ffe7c2) 100%);box-shadow:0 8px 14px rgba(10,10,50,.4)}
-.pod.hintp{animation:hintp 1.1s ease-in-out infinite}@keyframes hintp{50%{transform:scale(1.12);box-shadow:0 0 0 7px #ffd21f}}
-.pod.found{z-index:3;transform:scale(1.18);transition:transform .3s var(--spring);box-shadow:0 0 0 8px #ffd21f,0 0 44px 14px rgba(255,220,90,.7)}
+.pod{border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.62) 0,rgba(255,255,255,.34) 46%,rgba(255,255,255,0) 70%)}.pod .pic{filter:drop-shadow(0 10px 8px rgba(10,10,40,.42))}
+.pod.hintp{animation:hintp 1.1s ease-in-out infinite}@keyframes hintp{50%{transform:scale(1.1);box-shadow:0 0 0 7px #ffd21f}}
+.pod.found{z-index:3;background:#fff;transform:scale(1.08);transition:transform .3s var(--spring);box-shadow:0 0 0 8px #ffd21f,0 0 44px 14px rgba(255,220,90,.7)}
 .night .dark{z-index:4}.night .torch{z-index:5}.night.lit .torch{display:none}
 .rh[data-turn=listen] .pad{opacity:.55}.rh[data-turn=listen] .bt.on{background:linear-gradient(180deg,#e4f3ff,#9fd4ff)}
 .rh .mv-clap .aL,.rh .mv-clap .aR{animation-duration:calc(var(--b,600ms)/2)}
@@ -533,7 +545,7 @@ svg{display:block;overflow:visible}
     <linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--hill)"/><stop offset=".6" style="stop-color:var(--hill2)"/></linearGradient>
     <linearGradient id="hg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--hill2)"/><stop offset=".8" style="stop-color:var(--hill3)"/></linearGradient></defs>
     <path class="h1" d="M0 18Q18 -2 42 13T80 9T100 14V44H0Z"/><path class="h2" d="M0 27Q26 10 54 24T100 18V44H0Z"/><path class="h3" d="M0 36Q34 25 66 34T100 30V44H0Z"/></svg></div>
-  <header class="bar"><button type="button" class="ib" id="bBack" aria-label="กลับ"></button><span class="sp"><button type="button" id="bGear" class="hold" aria-label="สำหรับครูและผู้ปกครอง กดค้าง 3 วินาที" hidden><span class="emo">👩‍🏫</span><span>ครู · กดค้าง</span></button></span><button type="button" class="ib" id="bAgain" aria-label="ฟังคำสั่งซ้ำ"></button><button type="button" class="ib" id="bSound" aria-label="เปิดหรือปิดเสียง" aria-pressed="true"></button></header>
+  <header class="bar"><button type="button" class="ib" id="bBack" aria-label="กลับ"></button><span class="sp"><button type="button" id="bGear" class="hold" aria-label="สำหรับครูและผู้ปกครอง กดค้าง 3 วินาที" hidden><span class="emo">👩‍🏫</span><span>ครู · กดค้าง</span></button></span><button type="button" class="ib" id="bRef" aria-label="รีเฟรช โหลดเวอร์ชันล่าสุด" title="รีเฟรช"></button><button type="button" class="ib" id="bAgain" aria-label="ฟังคำสั่งซ้ำ"></button><button type="button" class="ib" id="bSound" aria-label="เปิดหรือปิดเสียง" aria-pressed="true"></button></header>
   <main id="stage"></main>
 </div>
 <script>
@@ -1438,19 +1450,30 @@ const BLOB='M50 8C66 2 74 16 84 22C98 32 88 46 92 60C96 78 78 80 68 88C56 98 44 
 for(let i=1;i<=10;i++)ART['n'+i]=numPic(i);
 const PHOTO={}; /* ภาพที่ครูอัปโหลด: id -> data URL */
 /* ภาพจากรหัส: อีโมจิ, @ชื่อ, @c:#สี, letter:ก, img:ภาพของครู หรือ A+B */
-function inner(k){
+/* ชุดภาพที่เลือกได้ในแอป: real = ภาพเสมือนจริง 3 มิติ (img/r), photo = ภาพถ่ายจริง (img/p)
+   ชื่อไฟล์ = รหัสอีโมจิ หรือ a-ชื่อภาพ ถ้าชุดนั้นไม่มีภาพนี้หรือโหลดไม่ได้ จะใช้ภาพ 3 มิติชุดเดิม */
+const PSET={real:new Set(''.split(' ')),photo:new Set('1f308 1f30a 1f319 1f327 1f333 1f336 1f337 1f33a 1f33b 1f33c 1f33d 1f341 1f344 1f345 1f347 1f349 1f34a 1f34b 1f34c 1f34d 1f34e 1f350 1f351 1f352 1f353 1f354 1f355 1f357 1f35a 1f35c 1f35e 1f35f 1f366 1f369 1f36a 1f36c 1f36d 1f370 1f373 1f37f 1f381 1f382 1f388 1f392 1f3a4 1f3b8 1f3b9 1f3c6 1f3e0 1f3e5 1f3e6 1f3ea 1f3eb 1f3f0 1f403 1f407 1f408 1f40a 1f40c 1f40d 1f40f 1f410 1f412 1f413 1f414 1f415 1f418 1f419 1f41a 1f41b 1f41c 1f41d 1f41e 1f41f 1f422 1f426 1f427 1f428 1f42a 1f42c 1f42d 1f42e 1f42f 1f430 1f431 1f433 1f434 1f435 1f436 1f437 1f438 1f43b 1f43c 1f43f 1f441 1f442 1f443 1f445 1f451 1f452 1f455 1f456 1f457 1f45f 1f462 1f48d 1f4a1 1f4cf 1f4d6 1f4e6 1f4f1 1f4f7 1f4fa 1f514 1f526 1f577 1f58c 1f58d 1f680 1f681 1f682 1f68c 1f690 1f691 1f692 1f695 1f697 1f69a 1f69c 1f6aa 1f6b2 1f6cf 1f6dd 1f916 1f941 1f944 1f955 1f95a 1f95b 1f965 1f966 1f96d 1f980 1f981 1f986 1f988 1f989 1f98a 1f98b 1f98c 1f98d 1f98f 1f990 1f992 1f993 1f996 1f998 1f99b 1f99c 1f9ad 1f9b6 1f9e2 1f9e3 1f9e4 1f9e5 1f9e6 1f9e9 1f9f8 1f9fa 1fa91 1fa93 1fa9e 1fabc 23f0 2601 2602 2615 26bd 26c8 26f0 26f5 2702 2708 270b 270f 2744 a-bag a-basin a-blocks a-boat a-bottle a-cabinet a-chain a-chair a-chest a-crackegg a-crayons a-crow a-doll a-firework a-flag a-glass a-junk a-kite a-leaf a-lid a-lotus a-market a-medicine a-muddy a-pavilion a-plate a-redball a-ricefield a-tea a-temple a-toothbrush'.split(' '))},LDIR={real:'r',photo:'p'},LCARD=new Set('1f308 1f30a 1f327 1f3e0 1f3e5 1f3e6 1f3ea 1f3eb 1f3f0 1f6aa 1f6dd 2601 26c8 26f0 2744 a-firework a-flag a-market a-ricefield a-temple'.split(' '));
+let lookNow='real';
+const lookKey=k=>k[0]==='@'?'a-'+k.slice(1):emoKey(k);
+const lookUrl=(k,m=lookNow)=>{const q=lookKey(k);return PSET[m].has(q)?`img/${LDIR[m]}/${q}.webp`:''};
+function lookFail(n){const g=document.createElementNS(SVGNS,'g');g.innerHTML=inner(n.dataset.k,1);n.replaceWith(g)}
+function inner(k,plain){
+  const u=plain||/^(letter|img|@c):/.test(k)?'':lookUrl(k);
+  if(u)return `<image href="${u}" x="2" y="2" width="96" height="96" data-k="${k}" onerror="lookFail(this)"/>`;
   if(k.startsWith('letter:')){const t=k.slice(7),n=[...t].length;return `<text x="50" y="52" dy=".34em" font-size="${n>1?58:80}" text-anchor="middle" font-family="Mali,sans-serif" font-weight="700" fill="var(--c3,#8a3a1c)">${t}</text>`}
   if(k.startsWith('@c:')){const c=k.slice(3),w=c.toUpperCase()==='#FFFFFF';return P_(BLOB,c,w?'stroke="#7d8b99" stroke-width="3"':'')+S_('M26 34C32 24 40 22 48 21',w?'#dfe9f2':'#fff',5,'opacity=".6"')+C_(90,90,6,c,w?'stroke="#7d8b99" stroke-width="2.4"':'')+C_(12,86,4,c,w?'stroke="#7d8b99" stroke-width="2.4"':'')}
   if(k[0]==='@')return ART[k.slice(1)]||'';
   if(k.startsWith('img:')){const u=PHOTO[k.slice(4)];return u?`<image href="${u}" x="4" y="4" width="92" height="92" preserveAspectRatio="xMidYMid slice" clip-path="url(#photo)"/>`:E_('📷')}
   return E_(k);
 }
-function pic(k,cls=''){
+function pic(k,cls='',plain){
   const p=k.startsWith('letter:')?[k]:k.split('+');
-  const b=p.length===1?inner(k):G_('translate(-1 14) scale(.52)',inner(p[0]))+G_('translate(49 30) scale(.52)',inner(p[1]));
+  const b=p.length===1?inner(k,plain):G_('translate(-1 14) scale(.52)',inner(p[0],plain))+G_('translate(49 30) scale(.52)',inner(p[1],plain));
   return `<svg class="pic ${cls}" viewBox="0 0 100 100" aria-hidden="true">${b}</svg>`;
 }
-const picSrc=k=>pic(k).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ');
+/* เกมเงา: ภาพที่เป็นการ์ดวิวทิวทัศน์มีเงาเป็นสี่เหลี่ยมเหมือนกันหมด จึงใช้ภาพ 3 มิติแบบตัดขอบแทน */
+const flat=k=>k.split('+').some(q=>LCARD.has(lookKey(q))&&LOOKHAS(q)),LOOKHAS=k=>!/^(letter|img|@c):/.test(k)&&!!lookUrl(k),shPic=k=>pic(k,'',flat(k));
+const picSrc=k=>shPic(k).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" ');
 
 /* ============ เพื่อนตัวน้อย 6 ตัว (ออกแบบเอง) ============ */
 const BUDDIES={
@@ -1583,11 +1606,14 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],
 const KEY='suansanuk-v1';
 /* บันทึกเฉพาะเพื่อนที่เลือก สติกเกอร์ จำนวนครั้งที่เห็น/พูดคำ และการตั้งค่า ไม่มีข้อมูลส่วนตัว */
 /* say = จำนวนครั้งที่พูดได้/ยังไม่ได้ของแต่ละคำ {o,m,h,l,t} ไม่เก็บเสียงและไม่เก็บข้อความที่เด็กพูด */
-const SET0={strict:2,relax:true,style:'buddy',speed:1,vth:'',ven:'',heard:true,clap:false};
+const SET0={strict:2,relax:true,style:'buddy',speed:1,vth:'',ven:'',heard:true,clap:false,look:'real',clip:true};
 const Store={d:{buddy:null,stickers:[],seen:{},micOk:false,say:{},set:{...SET0}},
   load(){try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&typeof j==='object')Object.assign(this.d,j);if(!Array.isArray(this.d.stickers))this.d.stickers=[];for(const k of['seen','say'])if(!this.d[k]||typeof this.d[k]!=='object')this.d[k]={};this.d.set={...SET0,...(this.d.set||{})}}catch(e){}},
   save(){try{localStorage.setItem(KEY,JSON.stringify(this.d))}catch(e){}}};
 Store.load();
+/* แบบภาพที่เลือกไว้ในเครื่องนี้ */
+const LOOKN={real:'ภาพเสมือนจริง',photo:'ภาพถ่ายจริง'};
+if(!LOOKN[Store.d.set.look])Store.d.set.look='real';lookNow=Store.d.set.look;
 const S={buddy:Store.d.buddy&&BUDDIES[Store.d.buddy]?Store.d.buddy:'rabbit',grade:1,lang:'th',cat:null,sound:true,classMode:true,manual:false,rounds:0,warned:{}};
 
 /* ---------- เสียงพูด (speechSynthesis) : เลือกเสียงที่เป็นธรรมชาติที่สุดของเครื่อง และเลือกเองได้หลายเสียง ---------- */
@@ -1604,6 +1630,28 @@ const vName=v=>v.name+' '+(v.voiceURI||'');
 /* 3 = เสียงธรรมชาติ (neural), 2 = ดี, 1 = พื้นฐาน */
 const vQual=v=>/natural|neural|premium|enhanced|siri|wavenet|studio|multilingual/i.test(vName(v))?3:/google|online|network|kanya|narisa|samantha|ava|allison|karen|moira|serena|daniel|tessa/i.test(vName(v))?2:1;
 const vNick=v=>v.name.replace(/^(Microsoft|com\.apple\.\S+?\.)\s*/i,'').replace(/\s*(Online|\(Natural\)|\(Enhanced\)|\(Premium\)|- .*$)/gi,'').trim()||v.name;
+/* ---------- เสียงที่บันทึกไว้ (voice/) : ใช้ก่อนเสียงของเครื่องเสมอ ถ้าประโยคไหนไม่มีไฟล์จึงให้เครื่องพูดแทน ---------- */
+const hash53=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)};
+const Clips={ids:new Set(),mem:new Map(),el:null,ready:null,
+  key:p=>hash53(p.l+':'+p.t.trim()),
+  init(){this.ready=location.protocol==='file:'?Promise.resolve():fetch('voice/index.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.ids))this.ids=new Set(j.ids)}).catch(()=>{});
+    try{this.el=new Audio();this.el.preload='auto'}catch(e){}},
+  has(p){return !!this.el&&Store.d.set.clip!==false&&this.ids.has(this.key(p))},
+  /* แตะครั้งแรก: ปลดล็อกตัวเล่นเสียงให้เล่นเองได้ในครั้งต่อไป (iPad/iPhone บังคับ) */
+  unlock(){const a=this.el;if(!a||this.open)return;this.open=true;if(a.src)return;a.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';const p=a.play();p&&p.catch&&p.catch(()=>{this.open=false})},
+  get(p){const k=this.key(p);let v=this.mem.get(k);if(!v){v=fetch(`voice/${p.l}/${k}.mp3`).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(b=>URL.createObjectURL(b)).catch(e=>{this.mem.delete(k);throw e});
+      if(this.mem.size>260){const[o,u]=this.mem.entries().next().value;this.mem.delete(o);u.then(x=>URL.revokeObjectURL(x),()=>{})}}
+    else this.mem.delete(k);this.mem.set(k,v);return v},
+  pre(parts){for(const p of parts)if(p&&p.t&&this.has(p))this.get(p).catch(()=>{})},
+  /* เล่น 1 คลิป คืน false ถ้าเล่นไม่ได้ */
+  async play(p,rate,k){let u;try{u=await Promise.race([this.get(p),sleep(5000).then(()=>{throw 0})])}catch(e){return false}
+    if(k!==TTS.tok)return true;const a=this.el;
+    return new Promise(res=>{let done=false,t=0;const fin=v=>{if(done)return;done=true;clearTimeout(t);a.onended=a.onerror=a.onloadedmetadata=null;if(TTS.cur===stop)TTS.cur=null;res(v)},stop=()=>{try{a.pause()}catch(e){}fin(true)};
+      TTS.cur=stop;t=setTimeout(()=>fin(true),9000);
+      a.onended=()=>fin(true);a.onerror=()=>fin(false);a.onloadedmetadata=()=>{if(a.duration>0&&a.duration<60){clearTimeout(t);t=setTimeout(()=>fin(true),a.duration*1000/rate+900)}};
+      a.src=u;a.preservesPitch=a.webkitPreservesPitch=true;a.defaultPlaybackRate=a.playbackRate=rate;
+      const q=a.play();if(q&&q.catch)q.catch(e=>{if(e&&e.name==='AbortError')return;fin(!(e&&e.name==='NotSupportedError'))})})}};
+Clips.init();
 const TTS={tok:0,busy:false,cur:null,v:{},list:{th:[],en:[]},lead:null,rate:{th:.94,en:.9},word:{th:.84,en:.8},slow:{th:.58,en:.54},
   code:{th:'th-TH',en:'en-US'},
   scan(){if(!synth)return;let l=[];try{l=synth.getVoices()||[]}catch(e){}
@@ -1614,20 +1662,28 @@ const TTS={tok:0,busy:false,cur:null,v:{},list:{th:[],en:[]},lead:null,rate:{th:
     this.n=l.length},
   stop(){this.tok++;this.busy=false;talk(false);const c=this.cur;this.cur=null;if(c)c();if(synth)try{synth.cancel()}catch(e){}},
   /* รวมประโยคที่อยู่ติดกันเป็นลมหายใจเดียว ฟังลื่นกว่าพูดทีละคำ */
-  flow(parts){const out=[];let g=0,a=null;for(const p of parts){if(p.w){g+=p.w;continue}if(!p.t)continue;
-      if(a&&a.l===p.l&&!a.slow===!p.slow&&g<=130){a.t+=' '+p.t;a.k=null;g=0;continue}
+  flow(parts,R={}){const out=[];let g=0,a=null;for(const p of parts){if(p.w){g+=p.w;continue}if(!p.t)continue;
+      if(a&&!R[p.l]&&a.l===p.l&&!a.slow===!p.slow&&g<=130){a.t+=' '+p.t;a.k=null;g=0;continue}
       if(g)out.push({w:g});g=0;a={...p};out.push(a)}if(g)out.push({w:g});return out},
   async speak(parts,o={}){
     if(typeof parts==='string')parts=[{l:'th',t:parts}];
     if(this.lead){if(S.sound&&Date.now()-this.lead.at<3000)parts=[...this.lead.p,gap(180),...parts];this.lead=null}
     const hot=synth&&(synth.speaking||synth.pending);this.stop();Mic.stop();const k=this.tok;this.busy=true;talk(true);
     if(hot)await sleep(50);
-    for(const p of this.flow(parts)){if(k!==this.tok)return false;
+    if(!Clips.ids.size&&Clips.ready){await Promise.race([Clips.ready,sleep(1500)]);if(k!==this.tok)return false}
+    /* ภาษาไหนมีเสียงบันทึกครบทุกท่อนในประโยคนี้ ใช้เสียงบันทึกทั้งหมด จะได้ไม่สลับเสียงคนพูดกลางประโยค */
+    const rec=l=>parts.every(p=>!p.t||p.l!==l||Clips.has(p)),R={th:rec('th'),en:rec('en')};if(S.sound)Clips.pre(parts.filter(p=>p.t&&R[p.l]));
+    for(const p of this.flow(parts,R)){if(k!==this.tok)return false;
       if(p.w){await sleep(p.w);continue}
-      if(!S.sound||!synth){await sleep(260);continue}
+      if(!S.sound){await sleep(260);continue}
+      if(R[p.l]&&await Clips.play(p,this.pace(p,o),k))continue;
+      if(k!==this.tok)return false;
+      if(!synth){await sleep(260);continue}
       await this.one(p,o,k)}
     if(k!==this.tok)return false;
     this.busy=false;talk(false);return true},
+  /* ความเร็วของเสียงบันทึก: พูดช้าให้ฟังชัดเมื่อเด็กยังพูดไม่ได้ หรือตามที่ครูตั้งไว้ */
+  pace(p,o){const r=o.beat||(o.slow||p.slow?.78:1)*(Store.d.set.speed||1);return Math.min(1.7,Math.max(.6,r))},
   tone(p,o){const st=STYLES[Store.d.set.style]||{},v=this.v[p.l];let pitch=st.pitch||BUDDIES[S.buddy].pitch,
       rate=o.rate||((o.slow||p.slow?this.slow:p.k==='w'?this.word:this.rate)[p.l]*(st.rate||1)*(Store.d.set.speed||1));
     if(v&&vQual(v)>2)pitch=1+(pitch-1)*.5;                      /* เสียงธรรมชาติจะเพี้ยนถ้าดัดมาก */
@@ -1686,6 +1742,7 @@ const Mic={on:false,cancel:null,THINK:7000,MAX:14000,CALM:850,
     /* เด็กหยุดพูดแล้ว: ขอผลสรุปทันที ถ้าระบบยังเงียบก็ใช้ข้อความล่าสุด */
     const settle=ms=>{clearTimeout(calm);calm=setTimeout(()=>{if(done||!last)return;if(rec)try{rec.stop()}catch(e){}calm=setTimeout(()=>last&&fin({t:'result',alts:last}),400)},ms)};
     const start=()=>{if(done)return;
+      if(document.hidden)return fin({t:'stop'});
       if(TTS.busy){retry=setTimeout(start,40);return}            /* ห้ามเปิดไมค์ขณะเสียงตัวอย่างเล่น */
       let err=null;const st=Date.now();rec=new SR();rec.lang=TTS.code[lang];rec.maxAlternatives=8;rec.interimResults=true;rec.continuous=!MOBILE;
       rec.onspeechstart=()=>o.sound&&o.sound(true);
@@ -1825,6 +1882,7 @@ const IC={
  cross:`<svg viewBox="0 0 100 100"><path d="M30 14L50 34L70 14L86 30L66 50L86 70L70 86L50 66L30 86L14 70L34 50L14 30Z" fill="${ball('#ff8a1f')}" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>${icFace(50,48,1.15,'#4a2f24')}</svg>`,
  ok:ico(icL('M12 34L26 48L52 18',10)),
  redo:ico(icL('M50 23A21 21 0 1 0 53 37',8)+icB('M42 25H56V11Z',4)+icFace(32,34,.8,'#fff8ee')),
+ fresh:ico(icL('M49 20A20.5 20.5 0 1 0 53 36',7.4)+icB('M41 23H56V8Z',4)+icFace(32,33,.8,'#fff8ee')),
  play:ico(icB('M18 10L54 32L18 54Z')+icFace(30,31,.8)),
  map:ico(P_('M8 28H56V58H8Z','#fff6e6')+P_('M32 5L60 26Q58 34 51 32Q48 36 42 32Q37 36 32 32Q27 36 22 32Q16 36 13 32Q6 34 4 26Z','#ff6f61')+P_('M32 5L42 29Q37 36 32 32Q27 36 22 29Z','#fff')+P_('M25 58V46a7 7 0 0 1 14 0V58Z','#7a4bd0')),
  book:`<svg viewBox="0 0 100 100">${R_(12,14,80,76,'#c23a5c',10)}${R_(10,10,78,76,'#ff6f8f',10)}${R_(20,13,66,68,'#fffdf6',8)}${E_('⭐',40,34,26)}${E_('❤️',66,36,20)}${E_('🌼',66,62,24)}${icFace(41,60,1.05)}${line('M15 14V82','#c23a5c',5)}</svg>`,
@@ -1835,6 +1893,56 @@ const IC={
  drum:`<svg viewBox="0 0 100 100">${E_('🥁',50,50,80)}</svg>`,
  clap:`<svg viewBox="0 0 100 100">${E_('👏',50,50,80)}</svg>`
 };
+/* ---------- บทพูดของคุณครู: หลายแบบต่อหนึ่งสถานการณ์ สุ่มไม่ซ้ำแบบเดิมติดกัน เขียนตามที่ครูอนุบาลพูดจริง ---------- */
+const SAY={
+ cover:['สวัสดีค่ะเด็กๆ แตะปุ่มใหญ่ๆ แล้วมาเล่นด้วยกันเลย','มาเล่นด้วยกันไหมคะ แตะปุ่มใหญ่ๆ ได้เลยจ้ะ'],
+ friend:['สวัสดีจ้า วันนี้อยากเล่นกับใครดีคะ แตะเลือกเพื่อนได้เลย','เพื่อนๆ รออยู่แน่ะ อยากเล่นกับใครดีน้า'],
+ grade:['หนูอยู่ชั้นไหนคะ ต้นอ่อน คืออนุบาลหนึ่ง ดอกไม้ คืออนุบาลสอง ต้นไม้ใหญ่ คืออนุบาลสาม'],
+ g1:['อนุบาลหนึ่งนี่เอง น่ารักจัง'],g2:['อนุบาลสองนี่เอง เก่งจังเลย'],g3:['อนุบาลสามแล้ว เป็นพี่ใหญ่เลยนะเนี่ย'],
+ lang:['วันนี้จะพูดภาษาไทย หรือภาษาอังกฤษดีคะ'],langTh:['ภาษาไทยจ้า ไปกันเลย'],
+ map:['ถึงสวนสนุกแล้ว อยากไปเล่นตรงไหนดีคะ แตะเลย','โอ้โห น่าเล่นทั้งนั้นเลย ไปตรงไหนก่อนดีน้า','ไปเที่ยวตรงไหนกันดีเอ่ย แตะได้เลยจ้ะ'],
+ games:['อยากเล่นเกมไหนดีคะ แตะเลย','เลือกเกมที่ชอบได้เลยจ้ะ','เล่นอะไรกันดีน้า'],
+ adult:['ช่วยเรียกผู้ใหญ่ มาตรงนี้หน่อยนะคะ'],adultTap:['ให้ผู้ใหญ่ ช่วยแตะปุ่มให้หน่อยนะคะ'],
+ ready:['พร้อมเมื่อไหร่ แตะไมค์ แล้วพูดได้เลยนะ'],
+ quiet1:['ลองพูดกับเราดูนะ','ไหน ลองพูดให้ฟังหน่อยซิ'],quiet2:['ไม่ต้องรีบนะ ค่อยๆ พูด','ค่อยๆ พูดก็ได้จ้ะ'],
+ together:['งั้นเรามาพูดพร้อมกันนะ หนึ่ง สอง'],
+ tried:['ตั้งใจพูดดีมากเลยลูก','พยายามได้เก่งมากเลยค่ะ','เสียงน่ารักจังเลย'],
+ almost:['เกือบแล้ว ลองอีกทีนะ','ใกล้แล้วๆ ฟังอีกทีนะคะ','อุ๊ย เกือบถูกแล้ว เอาใหม่นะ'],
+ listenAll:['ฟังนะคะ แล้วพูดตามพร้อมกัน'],listen:['ฟังนะคะ แล้วพูดตามเลย','ฟังเรานะ แล้วพูดตาม'],again:['คำนี้ลองอีกทีนะ','เอาคำนี้อีกทีเนอะ'],
+ where:['ไหนเอ่ย','ลองหาซิ','อยู่ไหนน้า'],retry:['ลองหาใหม่นะ','ดูดีๆ นะ','เอาใหม่นะคะ'],
+ balloon:['แตะลูกโป่งเลยจ้ะ','จิ้มลูกโป่งเลย'],thisIs:['อันนี้คือ','นี่คือ'],
+ shadow:['ลากไปวางบนเงาที่เหมือนกันนะคะ','เงาไหนเหมือนกันน้า ลากไปวางเลย'],shadowNo:['อุ๊ย ยังไม่ใช่ ลองเงาอื่นดูนะ','เกือบแล้ว ดูเงาดีๆ นะ'],
+ memory:['เปิดการ์ดทีละสองใบ หาภาพที่เหมือนกันนะคะ'],
+ trace:['ลากนิ้วตามรอยนะคะ เริ่มที่จุดสีเขียว','เอานิ้ววางที่จุดสีเขียว แล้วค่อยๆ ลากตามรอยนะ'],
+ move:['ดูเรานะ แล้วทำตามเลย'],
+ cinema:['โรงหนังนิทาน มาแล้วจ้า วันนี้เรื่อง'],pickStory:['อยากดูเรื่องไหนดีคะ แตะเลือกเลย'],tapIt:['แตะเลยจ้ะ','แตะเลย'],repeat:['ไหน พูดว่า','พูดตามนะ'],theEnd:['จบแล้วจ้า สนุกไหมคะ'],
+ hooray:['ไชโย เล่นจบแล้ว เก่งมากเลย','เย้ จบแล้ว วันนี้เก่งที่สุดเลย'],sticker:['ได้สติกเกอร์ใหม่ด้วย แตะเลยจ้ะ'],
+ stuck:['ติดแล้ว สวยจังเลย เล่นอีกที หรือกลับสวนสนุกดีคะ'],book:['นี่สมุดสติกเกอร์ของเรา แตะแล้วฟังได้เลยนะ'],bookNo:['ยังไม่มีสติกเกอร์เลย ไปเล่นเกมกันก่อนเนอะ'],
+ rested:['สดชื่นแล้ว แตะปุ่ม แล้วเล่นต่อได้เลยจ้ะ'],
+ jigsaw:['มาต่อจิ๊กซอว์กัน ลากชิ้นส่วนมาวางเลย','ลากชิ้นส่วนมาต่อเป็นภาพนะคะ'],
+ look1:['ดูภาพให้ดีๆ นะ แล้วจำไว้'],look2:['จำให้ดีนะคะ'],shut:['หลับตาก่อนนะ หนึ่ง สอง สาม'],gone:['เอ๊ะ ภาพไหนหายไปน้า','อะไรหายไปเอ่ย แตะเลย'],notIt:['ไม่ใช่อันนี้ ลองอีกทีนะ'],
+ box1:['กล่องปริศนามาแล้ว แตะเปิดทีละช่อง ข้างในมีอะไรน้า'],box2:['เปิดทีละช่องนะ ทายซิว่าคืออะไร'],know:['ใครรู้แล้วบ้างเอ่ย'],guess:['ทายซิ นี่คืออะไรคะ'],
+ torch:['มืดจังเลย ช่วยส่องไฟหาหน่อยนะ','ส่องไฟฉายหาให้เจอนะคะ'],torchNo:['ยังไม่ใช่ ส่องหาอีกทีนะ'],
+ pickRhyme:['ชอบจังหวะไหนคะ แตะเลือกเลย'],rhythm:['ฟังก่อนนะ แล้วพูดตาม ปรบมือไปด้วยเลย'],faster:['เก่งมาก เอาอีกรอบนะ เร็วขึ้นนิดนึง'],
+ star3:['สุดยอดไปเลย จังหวะเป๊ะมาก'],star2:['เก่งมาก สนุกจังเลยเนอะ'],star1:['สนุกจังเลย เล่นบ่อยๆ จะยิ่งเก่งนะ'],
+ what:['นี่คืออะไรเอ่ย','อันนี้คืออะไรคะ'],practice:['มาฝึกคำที่ยังพูดไม่คล่องกันนะ'],
+ all:['ทุกคน พูดพร้อมกันนะคะ'],one:['คนต่อไป ออกมาเลยจ้ะ','คนต่อไป เชิญค่ะ'],pair:['ผลัดกันออกมาเปิด คนละคู่นะคะ'],stand:['ทุกคน ลุกขึ้นยืนเลย'],
+ demo:['สวัสดีจ้า วันนี้เรามาพูดคำว่า ช้าง กันนะ โอ้โห เก่งมากเลย']
+};
+const PRAISE={th:['เก่งมากเลย!','ถูกต้องนะคะ!','ใช่แล้ว เก่งจัง!','โอ้โห เยี่ยมไปเลย!','สุดยอดเลยลูก!','เย้ ทำได้แล้ว!','พูดเพราะจังเลย!','ชัดมากเลยค่ะ!'],en:['Great job!','Yes! That\'s it!','Well done!','Wonderful!','Woo-hoo, you got it!','Awesome!','I love how you said that!','Beautiful speaking!']};
+const hiBuddy=id=>`เย้ เราชื่อ${BUDDIES[id].n} ไปเล่นกันเลย`,playGame=k=>`${GAMES[k].n} มาเล่นกันเลย`;
+/* สุ่มประโยค ไม่ให้ซ้ำกับครั้งก่อน */
+const LAST={},vary=(k,a)=>{if(a.length<2)return a[0];let i=rnd(a.length);if(i===LAST[k])i=(i+1)%a.length;LAST[k]=i;return a[i]};
+const sayT=k=>vary(k,SAY[k]),ln_=k=>th(sayT(k));
+/* ถามหาคำ และบอกว่าคืออะไร เป็นประโยคเต็มต่อคำ เสียงจึงต่อเนื่องเหมือนคนพูด ไม่ใช่เอาคำมาต่อกัน */
+const FINDT={'th2-verb':s=>`ใครกำลัง${s}อยู่คะ`,'th2-greet':s=>`รูปไหน ${s} คะ`,'th3-opp':s=>`รูปไหน${s}คะ`,'th3-sent':s=>`รูปไหน ${s} คะ`,'th3-rhyme':s=>`คู่ไหน ${s} คะ`,'th3-vowel':s=>`คำว่า ${s} อยู่ไหนน้า`,'th3-blend':s=>`คำว่า ${s} อยู่ไหนน้า`};
+const EPL=/^(noodles|pants|shoes|socks|gloves|boots|blocks|grapes|two tigers|scissors|crayons)$/;
+const findText=w=>{if(w.lang==='th')return(FINDT[w.cat]||(s=>`${s} อยู่ไหนน้า`))(w.say);
+  if(w.cat==='en3-feel')return`Who is ${w.w}?`;if(w.cat==='en3-weather'&&w.w!=='rainbow')return`Which one is ${w.w}?`;if(w.cat==='en3-sent')return`Which one is, ${w.w}`;
+  return EPL.test(w.w)?`Where are the ${w.w}?`:/^my /.test(w.w)?`Where is ${w.w}?`:`Where is the ${w.w}?`};
+const isText=w=>w.cat==='th2-verb'?`อันนี้กำลัง${w.say}จ้ะ`:`อันนี้ ${w.say} จ้ะ`;
+const askParts=w=>w.lang==='th'?[th(findText(w))]:S.grade===3?[en(findText(w))]:[ln_('where'),gap(60),...wordParts(w)];
+const isParts=w=>w.lang==='th'?[th(isText(w))]:[ln_('thisIs'),gap(60),...wordParts(w)];
 const stage=$('#stage'),app=$('#app');
 let cur=null;
 class Ctx{
@@ -1850,11 +1958,12 @@ class Ctx{
 }
 const swallow=p=>p.catch(e=>{if(e!==KILL){console.error(e);window.__err=String(e&&e.stack||e)}});
 function go(name,a){
+  if(Fresh.due(name)){Fresh.reload(name,a,'go');return}
   if(cur)cur.kill();TTS.stop();Mic.stop();
   const c=cur=new Ctx(name,a);stage.innerHTML='';$$('.cue,.dlg,.conf,.toast',app).forEach(e=>e.remove());
   const sub=['map','games','play','finish','book','rest','video'].includes(name);
   app.dataset.lang=sub?S.lang:'';app.dataset.scr=name;app.classList.toggle('class',S.classMode);
-  $('#bBack').hidden=!BACK[name];$('#bGear').hidden=name!=='map';$('#bAgain').hidden=/teacher|video/.test(name);
+  $('#bBack').hidden=!BACK[name];$('#bGear').hidden=name!=='map';$('#bRef').hidden=!Fresh.SAFE.test(name)&&name!=='teacher';$('#bAgain').hidden=/teacher|video/.test(name);
   swallow(SCR[name](c,c.a));
 }
 const BACK={friend:()=>go('cover'),grade:()=>go('friend'),lang:()=>go('grade'),map:()=>go('lang'),games:()=>go('map'),play:()=>go('games'),finish:()=>go('games'),book:()=>go('map'),rest:()=>go('map'),video:()=>go('games'),teacher:()=>go(cur.a.from||'cover'),wheel:()=>go('teacher',{from:cur.a.from,tab:'wheel'})};
@@ -1863,16 +1972,50 @@ const lead=p=>{TTS.lead={p:typeof p==='string'?[th(p)]:p,at:Date.now()}};
 /* โหลดภาพของหน้าถัดไปไว้ก่อนตอนเครื่องว่าง */
 const PRE={},idle=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:1200}):f=>setTimeout(f,220);
 function preload(keys){idle(()=>{for(const k of keys)for(const m of String(k[0]==='<'?k:pic(k)).matchAll(/href="(img\/[^"]+)"/g))if(!PRE[m[1]]){const i=PRE[m[1]]=new Image();i.decoding='async';i.src=m[1]}})}
+/* ---------- เวอร์ชันใหม่ของเว็บ: ตรวจเองทุกนาที แล้วรีเฟรชเองตอนอยู่หน้าเมนู (ไม่ตัดเกมกลางคัน) และกลับมาหน้าเดิม ---------- */
+const BKEY='suansanuk-back',VKEY='suansanuk-ver';
+const Fresh={SAFE:/^(cover|friend|grade|lang|map|games)$/,lm:0,tag:'',ready:0,busy:false,touch:Date.now(),
+  web:/^https?:$/.test(location.protocol),
+  async head(){const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'});if(!r.ok)throw Error(r.status);return{lm:Date.parse(r.headers.get('last-modified')||'')||0,tag:r.headers.get('etag')||''}},
+  async check(){if(!this.web||this.ready||this.busy||document.hidden||navigator.onLine===false)return;
+    try{const h=await this.head();
+      /* เทียบกับวันที่ของไฟล์ที่เปิดอยู่จริง จึงรู้แม้เบราว์เซอร์เปิดหน้าเก่าจากแคช */
+      if(!this.lm&&!this.tag){this.lm=Date.parse(document.lastModified)||Date.now();this.tag=h.tag}
+      if(h.lm?h.lm>this.lm+1500:h.tag&&h.tag!==this.tag){let old='';try{old=sessionStorage.getItem(VKEY)}catch(e){}
+        const id=String(h.lm||h.tag);if(old===id)return;if(await this.pull()&&!this.ready){this.ready=id;this.idle()}}
+    }catch(e){}},
+  /* หน้าเมนูที่ไม่มีใครแตะมาสักพักและไม่มีเสียงพูดค้าง */
+  idle(){if(!this.ready||this.busy)return;if(cur&&this.SAFE.test(cur.name)&&!$('.dlg')&&!TTS.busy&&Date.now()-this.touch>5000)this.reload(cur.name,cur.a);else setTimeout(()=>this.idle(),1500)},
+  due(name){return !!this.ready&&!this.busy&&navigator.onLine!==false&&this.SAFE.test(name)},
+  /* โหลดหน้าใหม่ทั้งไฟล์มาเก็บไว้ก่อน รีเฟรชแล้วจึงขึ้นทันที */
+  async pull(){const r=await fetch(location.pathname,{cache:'reload'}),t=await r.text();return r.ok&&t.length>1000},
+  async reload(name,a,how){if(this.busy)return;this.busy=true;
+    /* เช็กก่อนว่าต่อเน็ตได้จริงแล้วค่อยรีเฟรช เด็กจะไม่เจอหน้าเสีย (ตอนเปลี่ยนหน้าไม่ต้องเช็ก เพราะโหลดของใหม่ไว้แล้ว) */
+    if(how!=='go'){let ok=false;try{ok=await Promise.race([how==='man'?this.pull():this.head(),sleep(12000)])}catch(e){}
+      if(!ok||(how!=='man'&&(!cur||cur.name!==name))){this.busy=false;$('#bRef').classList.remove('spin');if(how==='man')toast('ตอนนี้ต่ออินเทอร์เน็ตไม่ได้ ลองรีเฟรชใหม่อีกครั้งนะ');else setTimeout(()=>this.idle(),ok?1500:60000);return}}
+    TTS.stop();Mic.stop();
+    try{if(this.ready)sessionStorage.setItem(VKEY,this.ready);sessionStorage.setItem(BKEY,JSON.stringify({at:Date.now(),name,from:a&&a.from,tab:name==='teacher'?T.tab:'',g:S.grade,l:S.lang,c:S.cat&&S.cat.id,k:S.classMode,m:S.manual,s:S.sound}))}catch(e){}
+    location.reload()},
+  /* เปิดหน้าเดิมหลังรีเฟรช */
+  back(){let b=null;try{b=JSON.parse(sessionStorage.getItem(BKEY));sessionStorage.removeItem(BKEY)}catch(e){}
+    if(!b||typeof b!=='object'||!(Date.now()-b.at<60000))return go('cover');
+    if([1,2,3].includes(b.g))S.grade=b.g;if(b.l==='th'||b.l==='en')S.lang=b.l;S.classMode=!!b.k;S.manual=!!b.m;S.sound=b.s!==false;$('#bSound').innerHTML=S.sound?IC.on:IC.off;$('#bSound').setAttribute('aria-pressed',S.sound);
+    let n=this.SAFE.test(b.name)||b.name==='teacher'?b.name:'cover';const k=typeof b.c==='string'&&Object.prototype.hasOwnProperty.call(CATS,b.c)?CATS[b.c]:null;if(k&&k.lang===S.lang&&k.grade===S.grade)S.cat=k;else if(n==='games')n='map';
+    go(n,n==='teacher'?{from:b.from==='map'?'map':'cover',tab:b.tab}:undefined)}};
+$('#bRef').innerHTML=IC.fresh;
+$('#bRef').onclick=()=>{unlock();FX.tap();if(navigator.onLine===false)return toast('ตอนนี้ไม่มีอินเทอร์เน็ต ยังรีเฟรชไม่ได้');$('#bRef').classList.add('spin');if(Fresh.web)Fresh.reload(cur.name,cur.a,'man');else location.reload()};
+for(const ev of['pointerdown','keydown','input'])document.addEventListener(ev,()=>{Fresh.touch=Date.now()},{capture:true,passive:true});
+setTimeout(()=>Fresh.check(),2500);setInterval(()=>Fresh.check(),60000);window.addEventListener('online',()=>Fresh.check());
 $('#bBack').innerHTML=IC.back;$('#bAgain').innerHTML=IC.again;$('#bSound').innerHTML=IC.on;
 $('#bBack').onclick=()=>{FX.tap();BACK[cur.name]&&BACK[cur.name]()};
 holdBtn($('#bGear'),()=>go('teacher',{from:'map'}));
 $('#bAgain').onclick=()=>{unlock();const c=cur;if(c&&c.repeat)swallow(Promise.resolve(c.repeat()))};
 $('#bSound').onclick=()=>{S.sound=!S.sound;$('#bSound').innerHTML=S.sound?IC.on:IC.off;$('#bSound').setAttribute('aria-pressed',S.sound);if(!S.sound)TTS.stop();else{unlock();FX.tap()}};
 let unlocked=false;
-function unlock(){FX.init();if(!unlocked&&synth){unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u)}catch(e){}}}
+function unlock(){FX.init();Clips.unlock();if(!unlocked&&synth){unlocked=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;synth.speak(u)}catch(e){}}}
 document.addEventListener('contextmenu',e=>{if(!(e.target.closest&&e.target.closest('input,textarea')))e.preventDefault()});
 document.addEventListener('gesturestart',e=>e.preventDefault());
-document.addEventListener('visibilitychange',()=>{if(document.hidden){TTS.stop();Mic.stop()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){TTS.stop();Mic.stop()}else Fresh.check()});
 window.addEventListener('unhandledrejection',e=>{if(e.reason===KILL)e.preventDefault()});
 
 const div=(cls,html='',tag='div')=>{const e=document.createElement(tag);e.className=cls;e.innerHTML=html;if(tag==='button')e.type='button';return e};
@@ -1896,8 +2039,8 @@ function layGrid(c,box,g,n,o={}){c.size(()=>{const f=fit(n,box.clientWidth-(o.px
 function confetti(n=34){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const b=div('conf');const col=['#e5342b','#ffd21f','#2fa84f','#2c86c9','#ff8fbf','#8a3fc2'];for(let i=0;i<n;i++){const s=document.createElement('i');s.style.cssText=`left:${rnd(100)}%;background:${col[i%6]};animation-duration:${1.3+Math.random()*1.1}s;animation-delay:${Math.random()*.3}s;--dx:${rnd(160)-80}px;--r:${rnd(900)-450}deg`;b.append(s)}app.append(b);setTimeout(()=>b.remove(),2900)}
 function mark(box,ok){$$('.mark',box).forEach(e=>e.remove());const m=div('mark '+(ok?'':'t'),ok?IC.check:IC.cross);box.append(m);setTimeout(()=>m.remove(),ok?1500:1300)}
 function handAt(el,box=stage){const h=div('hand',IC.hand),a=el.getBoundingClientRect(),b=box.getBoundingClientRect();h.style.left=a.left-b.left+a.width/2+'px';h.style.top=a.top-b.top+a.height*.62+'px';box.append(h);return h}
-const PRAISE={th:['เก่งมาก!','เยี่ยมเลย!','ถูกต้อง!','สุดยอด!','ใช่แล้ว!','โอ้โฮ เก่งจัง!','พูดเพราะจังเลย!'],en:['Great job!','Yes!','Well done!','Wonderful!','Good!','Awesome!','You did it!']};
-const praise=(n=5)=>[{l:S.lang,t:pick(PRAISE[S.lang].slice(0,n)),m:'joy'}];
+/* n>5 = เพิ่งพูดคำออกมา ชมเรื่องการพูดได้ด้วย */
+const praise=(n=5)=>[{l:S.lang,t:vary('pr'+S.lang,PRAISE[S.lang].slice(0,n>5?8:6)),m:'joy'}];
 function capHTML(w){
   const l=w.lang||S.lang,eng=l==='en';let t=esc(w.w);
   if(w.cap)t=esc(w.cap);else if(w.lt)t=eng?`${w.lt} ${w.lt.toLowerCase()} · ${t}`:`${w.lt} ${t}`;
@@ -1908,7 +2051,7 @@ function dots(n){const d=div('dots','<i></i>'.repeat(n));d.fill=k=>[...d.childre
 function dialog(html,acts,close){return new Promise(res=>{const d=div('dlg',`<div role="dialog" aria-modal="true">${html}<div class="acts"></div></div>`);const fin=v=>{d.remove();res(v)};
   acts.forEach(([t,v,s])=>{const b=btn(s?'s':'',esc(t));b.onclick=()=>{unlock();if(typeof v==='function')v(b);else fin(v)};$('.acts',d).append(b)});d.fin=fin;app.append(d);const f=$('.acts button',d);f&&f.focus({preventScroll:true});if(close)close(d,fin)})}
 const VOICEHELP=l=>`<h2>สำหรับผู้ใหญ่: เครื่องนี้ยังไม่มีเสียงพูด${l==='th'?'ภาษาไทย':'ภาษาอังกฤษ'}</h2><p>เด็กจะฟังคำสั่งไม่ได้หรือได้ยินเสียงผิดภาษา ติดตั้งเสียงฟรีได้ดังนี้</p><ul><li><b>iPad / iPhone:</b> การตั้งค่า › การช่วยการเข้าถึง › เนื้อหาที่พูด (หรือ อ่านและพูด) › เสียง › ${l==='th'?'ไทย':'อังกฤษ (สหรัฐฯ)'}</li><li><b>Android:</b> ตั้งค่า › การแปลงข้อความเป็นคำพูด › ติดตั้งข้อมูลเสียง</li><li><b>Windows:</b> Settings › Time & language › Speech › Add voices</li></ul><p>ระหว่างนี้คุณครูอ่านคำใต้ภาพให้เด็กฟังแทนได้</p>`;
-async function voiceCheck(c,l){if(S.warned['v'+l])return;TTS.scan();for(let i=0;i<10&&!TTS.v[l];i++){await c.wait(150);TTS.scan()}if(TTS.v[l])return;S.warned['v'+l]=1;await dialog(VOICEHELP(l),[['เข้าใจแล้ว เล่นต่อ',1]]);c.chk()}
+async function voiceCheck(c,l){if(S.warned['v'+l])return;await Promise.race([Clips.ready,sleep(3000)]);c.chk();if(Clips.has(l==='th'?ln_('map'):en('The end!')))return;TTS.scan();for(let i=0;i<10&&!TTS.v[l];i++){await c.wait(150);TTS.scan()}if(TTS.v[l])return;S.warned['v'+l]=1;await dialog(VOICEHELP(l),[['เข้าใจแล้ว เล่นต่อ',1]]);c.chk()}
 
 /* ---------- หน้าจอหลัก ---------- */
 const SCR={};
@@ -1916,27 +2059,32 @@ SCR.cover=async c=>{
   const e=scr('cover');
   e.innerHTML=`<div><h1>สวนสนุกช่างพูด</h1><p>เล่น ฟัง พูด ภาษาไทยและอังกฤษ สำหรับอนุบาล 1-3</p></div><div class="parade">${Object.keys(BUDDIES).map(b=>buddySVG(b)).join('')}</div>`;
   const s=div('starts'),a=btn('start alt',IC.all+'<span>เล่นทั้งห้อง<small>ครูพาเล่น ครูกดตรวจ</small></span>'),b=btn('start',IC.one+'<span>เล่นเอง<small>ใช้ไมค์ฟังเสียงเด็ก</small></span>');
-  a.id='startClass';b.id='startSolo';s.append(a,b);e.append(s);e.append(gear());
-  c.repeat=()=>TTS.speak('แตะปุ่มใหญ่ เพื่อเริ่มเล่นนะ');
+  a.id='startClass';b.id='startSolo';s.append(a,b);e.append(s);e.append(lookPick());e.append(gear());
+  c.repeat=()=>TTS.speak([ln_('cover')]);
   preload(Object.keys(GAMES).map(k=>'<'+GAMES[k].ic()));
   const x=await c.tap([a,b]);unlock();FX.enter();S.classMode=x===a;go('friend');
 };
+/* เลือกแบบภาพ: เปลี่ยนทันทีและจำไว้ในเครื่อง */
+function setLook(m){if(!LOOKN[m])return;lookNow=Store.d.set.look=m;Store.save()}
+function lookPick(fn){const h=div('look','<b>ภาพในเกม</b>');h.setAttribute('role','group');h.setAttribute('aria-label','เลือกแบบภาพในเกม');
+  for(const m in LOOKN){const b=btn('',`<img src="${lookUrl('🐘',m)||'img/1f418.webp'}" alt="" width="44" height="44"><span>${LOOKN[m]}</span>`);b.dataset.l=m;b.onclick=()=>{unlock();FX.pop();setLook(m);sync();fn&&fn(m)};h.append(b)}
+  const sync=()=>$$('button',h).forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lookNow));sync();return h}
 function gear(){const g=btn('gear hold','<span class="emo">👩‍🏫</span><span>ครู / ผู้ปกครอง <small>กดค้าง 3 วินาที</small></span>','สำหรับครูและผู้ปกครอง กดค้าง 3 วินาที');holdBtn(g,()=>go('teacher',{from:'cover'}));return g}
 SCR.friend=async c=>{
   const e=scr(''),ids=Object.keys(BUDDIES),g=div('grid');e.append(g);
   const ts=ids.map(id=>{const t=btn('tile',buddySVG(id),BUDDIES[id].th+' '+BUDDIES[id].n);t.dataset.id=id;t.style.background=BUDDIES[id].bg;g.append(t);return t});
   layGrid(c,e,g,6,{px:28,py:14,max:300});
-  const ask=()=>TTS.speak('สวัสดีจ้า อยากเล่นกับใครดี แตะเลือกเพื่อนได้เลย');c.repeat=ask;
+  const ask=()=>TTS.speak([ln_('friend')]);c.repeat=ask;
   const wait=c.tap(ts);voiceLater(c,'th');ask();
-  const t=await wait;S.buddy=Store.d.buddy=t.dataset.id;Store.save();FX.ok();lead(`เราชื่อ ${BUDDIES[S.buddy].n} ไปเล่นกันเลย`);go('grade');
+  const t=await wait;S.buddy=Store.d.buddy=t.dataset.id;Store.save();FX.ok();lead(hiBuddy(S.buddy));go('grade');
 };
 function voiceLater(c,l){swallow((async()=>{await c.wait(1200);await voiceCheck(c,l)})())}
 SCR.grade=async c=>{
   const e=scr(''),g=div('grid');e.append(g);const col=['','#ffe27a','#ffc1d8','#a9dcf5'];
   const ts=[1,2,3].map(n=>{const t=btn('tile',`<svg class="pic" viewBox="0 0 100 118">${G_('',plantPic(n).replace(/^<svg[^>]*>|<\/svg>$/g,''))}${Array(n).fill(0).map((_,i)=>C_(50+(i-(n-1)/2)*17,107,6.5,'#4a2f24')).join('')}</svg><span class="cap" style="position:absolute;right:14px;top:8px">อ.${n}</span>`,'อนุบาล '+n);t.style.background=col[n];t.dataset.g=n;g.append(t);return t});
   layGrid(c,e,g,3,{px:28,py:14,max:360});
-  const ask=()=>TTS.speak('หนูอยู่ชั้นไหน ต้นอ่อน อนุบาลหนึ่ง ดอกไม้ อนุบาลสอง ต้นไม้ใหญ่ อนุบาลสาม');c.repeat=ask;const w=c.tap(ts);voiceLater(c,'th');ask();
-  const t=await w;S.grade=+t.dataset.g;FX.ok();lead('อนุบาล'+['','หนึ่ง','สอง','สาม'][S.grade]);preload(['th','en'].flatMap(l=>CONTENT[l][S.grade].map(k=>k.icon)));go('lang');
+  const ask=()=>TTS.speak([ln_('grade')]);c.repeat=ask;const w=c.tap(ts);voiceLater(c,'th');ask();
+  const t=await w;S.grade=+t.dataset.g;FX.ok();lead(sayT('g'+S.grade));preload(['th','en'].flatMap(l=>CONTENT[l][S.grade].map(k=>k.icon)));go('lang');
 };
 SCR.lang=async c=>{
   const e=scr(''),g=div('grid');e.append(g);
@@ -1944,8 +2092,8 @@ SCR.lang=async c=>{
   const tx=(x,y,s,t,f)=>`<text x="${x}" y="${y}" dy=".34em" font-size="${s}" text-anchor="middle" font-family="Mali,sans-serif" font-weight="700" fill="${f}">${t}</text>`;
   const ts=[mk('th',thaiFlag(22,4,56)+tx(50,62,34,'กขค','#93340f'),'ภาษาไทย','#ffcf9a'),mk('en',tx(50,36,48,'ABC','#0f4f7f')+E_('🍎',30,70,20)+E_('⚽',50,72,20)+E_('🐱',70,70,20),'English','#a9dcf5')];
   layGrid(c,e,g,2,{px:28,py:14,max:400});
-  const ask=()=>TTS.speak([th('วันนี้เล่นภาษาไทย หรือ'),en('English'),th('ดีนะ')]);c.repeat=ask;const w=c.tap(ts);ask();
-  const t=await w;S.lang=t.dataset.l;FX.ok();lead(S.lang==='th'?'ภาษาไทย':[en('English!')]);go('map');
+  const ask=()=>TTS.speak([ln_('lang')]);c.repeat=ask;const w=c.tap(ts);ask();
+  const t=await w;S.lang=t.dataset.l;FX.ok();lead(S.lang==='th'?sayT('langTh'):[en('English! Let\'s go!')]);go('map');
 };
 const TENT=['#e5533d','#2c86c9','#3a9a56','#8a4fc0','#e39a14','#d64a86'];
 const tent=(i)=>{const k=TENT[i%6];return `<svg viewBox="0 0 100 100" aria-hidden="true">${R_(12,34,76,62,'#fffdf6',8)}${S_('M50 2V12','#8a5a34',3)}${P_('M50 0L66 5L50 10Z',k)}${P_('M50 10Q30 20 6 32H94Q70 20 50 10Z',k)}${P_('M50 10Q42 20 36 32H64Q58 20 50 10Z','#fff')}${[0,1,2,3,4].map(j=>P_(`M${6+j*17.6} 32h17.6v4a8.8 8 0 0 1 -17.6 0Z`,j%2?'#fff':k)).join('')}<rect x="12" y="34" width="76" height="62" rx="8" fill="none" stroke="${k}" stroke-width="3" opacity=".35"/></svg>`};
@@ -1964,7 +2112,7 @@ SCR.map=async c=>{
     let d='';pts.forEach(([x,y],i)=>{if(!i)d=`M${x} ${y}`;else{const[a,b]=pts[i-1],same=Math.abs(y-b)<h/r*.5;d+=same?`Q${(a+x)/2} ${(b+y)/2+26} ${x} ${y}`:`C${a+(a>W/2?1:-1)*w/k*.42} ${b+h/r*.3} ${x+(x>W/2?1:-1)*w/k*.42} ${y-h/r*.3} ${x} ${y}`}});
     road.innerHTML=`<svg class="road" aria-hidden="true">${S_(d,'#fffdf6',30,'opacity=".9"')}${S_(d,'#e8cf9e',4,'stroke-dasharray="2 16"')}</svg>`;
     const fw=Math.min(230,W*.2,H*.4);fair.style.cssText=`right:${land?-fw*.16:-fw*.3}px;top:${land?-12:-6}px;width:${fw}px;height:${fw*1.14}px;opacity:.85`;const bs=land?Math.min(L-6,150):108;bud.style.width=bs*.86+'px';bud.style.height=bs*1.03+'px'});
-  const ask=()=>TTS.speak('ถึงสวนสนุกแล้ว อยากไปเล่นตรงไหน แตะเลย');c.repeat=ask;
+  const ask=()=>TTS.speak([ln_('map')]);c.repeat=ask;
   const w=c.tap([...sp,book]);voiceLater(c,S.lang);FX.enter();ask();const t=await w;FX.pop();
   if(t===book)return go('book');
   S.cat=CATS[t.dataset.id];lead(catSay(S.cat));go('games');
@@ -1986,8 +2134,8 @@ SCR.games=async c=>{
   const ts=ids.map(id=>{const t=btn('tile',`<svg class="pic" viewBox="0 0 100 100">${GAMES[id].ic()}</svg><span class="cap" style="font-size:16px;line-height:1.2">${GAMES[id].n}</span>`,GAMES[id].n);t.dataset.game=id;t.style.gridTemplateRows='minmax(0,1fr) auto';g.append(t);return t});
   if(vid){const t=btn('tile vid',`<svg class="pic" viewBox="0 0 100 100">${E_('📺',50,50,78)}${P_('M42 38L66 51L42 64Z','#ff5a4d','stroke="#fff" stroke-width="3" stroke-linejoin="round"')}</svg><span class="cap" style="font-size:16px;line-height:1.2">ดูวิดีโอ</span>`,'ดูวิดีโอ');t.dataset.game='video';t.style.gridTemplateRows='minmax(0,1fr) auto';g.append(t);ts.push(t)}
   layGrid(c,e,g,ts.length,{px:28,py:20,max:260,gap:14,odd:.97});preload(S.cat.words.map(w=>w.p));
-  const ask=()=>TTS.speak('อยากเล่นเกมไหนดี แตะเลย');c.repeat=ask;const w=c.tap(ts);ask();
-  const t=await w;FX.pop();if(t.dataset.game==='video')return go('video');lead(GAMES[t.dataset.game].n);go('play',{game:t.dataset.game});
+  const ask=()=>TTS.speak([ln_('games')]);c.repeat=ask;const w=c.tap(ts);ask();idle(()=>Clips.pre([...PRAISE[S.lang].map(t=>({l:S.lang,t})),...S.cat.words.flatMap(x=>[...wordParts(x),...(x.lang==='th'?[th(findText(x)),th(isText(x))]:S.grade===3?[en(findText(x))]:[])])]));
+  const t=await w;FX.pop();if(t.dataset.game==='video')return go('video');lead(playGame(t.dataset.game));go('play',{game:t.dataset.game});
 };
 SCR.play=async(c,a)=>{c.round=5;const r=await PLAY[a.game](c);c.chk();go('finish',{game:a.game,words:r||[]})};
 const roundLen=()=>S.grade===1?5:6;
@@ -1995,7 +2143,7 @@ const roundLen=()=>S.grade===1?5:6;
 /* ---------- คำชวนสำหรับโหมดทั้งห้อง ---------- */
 async function cue(c,kind){
   if(!S.classMode)return;$$('.cue').forEach(e=>e.remove());
-  const K={all:['all','พูดพร้อมกันทั้งห้อง','ทุกคน พูดพร้อมกันนะ'],one:['one','คนต่อไป ออกมา 1 คน','คนต่อไป เชิญจ้ะ'],pair:['one','ผลัดกันเปิด','ผลัดกันออกมาเปิดคนละคู่นะ'],move:['all','ลุกขึ้นยืนทุกคน','ทุกคนลุกขึ้นยืน']}[kind];
+  const K={all:['all','พูดพร้อมกันทั้งห้อง',sayT('all')],one:['one','คนต่อไป ออกมา 1 คน',sayT('one')],pair:['one','ผลัดกันเปิด',sayT('pair')],move:['all','ลุกขึ้นยืนทุกคน',sayT('stand')]}[kind];
   const e=div('cue',IC[K[0]]+`<span>${K[1]}</span>`);stage.append(e);lead(K[2]);
   setTimeout(()=>e.remove(),kind==='one'?2400:3000)}
 
@@ -2021,7 +2169,7 @@ async function openMic(c){
   const p=await Promise.race([Mic.prime(S.lang),skipped]);clearTimeout(t);if(box)box.fin();c.chk();return p}
 async function micProblem(c,code){
   const T={'not-allowed':['ยังใช้ไมค์ไม่ได้ เพราะไม่ได้รับอนุญาต','แตะปุ่ม “ลองเปิดไมค์อีกครั้ง” แล้วกดอนุญาต หรือเปิดสิทธิ์ไมโครโฟนให้เว็บนี้ในการตั้งค่าเบราว์เซอร์ (iPad ต้องเปิดการป้อนตามคำบอกที่ การตั้งค่า › ทั่วไป › แป้นพิมพ์ ด้วย)'],network:['ระบบฟังเสียงต้องใช้อินเทอร์เน็ต','ตรวจการเชื่อมต่อแล้วลองอีกครั้ง'],unsupported:['เบราว์เซอร์นี้ไม่มีระบบฟังเสียงพูด','แนะนำ Safari บน iPad หรือ Chrome บนคอมพิวเตอร์และ Android'],'audio-capture':['ไม่พบไมโครโฟน หรือไมค์ถูกใช้งานอยู่','ปิดแอปอื่นที่ใช้ไมค์แล้วลองอีกครั้ง'],'language-not-supported':['เครื่องนี้ฟังภาษานี้ไม่ได้','ใช้ผู้ใหญ่ช่วยตรวจแทนได้']}[code==='service-not-allowed'?'not-allowed':code]||['ไมค์ยังไม่พร้อม','ลองอีกครั้งได้'];
-  TTS.speak('เรียกผู้ใหญ่ มาช่วยหน่อยนะ');
+  TTS.speak([ln_('adult')]);
   const acts=[['ผู้ใหญ่ช่วยตรวจแทนไมค์','man']];if(SR)acts.push(['ลองเปิดไมค์อีกครั้ง','again',1]);
   const r=await dialog(`<h2>สำหรับผู้ใหญ่: ${T[0]}</h2><p>${T[1]}</p><p>เด็กไม่ได้พูดผิด เล่นต่อได้ทันทีโดยให้ผู้ใหญ่ฟังแล้วกด “ผ่าน” หรือ “ลองใหม่”</p>`,acts);c.chk();
   if(r==='man'){S.manual=true;return}
@@ -2031,7 +2179,7 @@ async function micIntro(c){
   if(S.manual||S.classMode)return;
   if(!SR){S.manual=true;return micProblem(c,'unsupported')}
   if(Store.d.micOk||S.warned.mic)return;S.warned.mic=1;
-  TTS.speak('ให้ผู้ใหญ่ ช่วยแตะปุ่มให้หน่อยนะ');
+  TTS.speak([ln_('adultTap')]);
   const r=await dialog(`<h2>สำหรับผู้ใหญ่: เกมนี้ฟังเสียงเด็กพูด</h2><p>เมื่อเบราว์เซอร์ถาม ให้กด <b>อนุญาต</b> ไมโครโฟน</p><p>เว็บนี้ไม่บันทึกเสียง แต่ระบบฟังเสียงของเบราว์เซอร์ (เช่น Apple หรือ Google) อาจส่งเสียงไปแปลงเป็นข้อความทางอินเทอร์เน็ต ถ้าไม่ต้องการ ให้เลือกผู้ใหญ่ช่วยตรวจแทน</p>`,[['เปิดไมค์','mic'],['ผู้ใหญ่ช่วยตรวจแทน','man',1]]);c.chk();
   if(r==='man'){S.manual=true;return}
   const p=await openMic(c);if(p==='man'){S.manual=true;return}if(p==='ok'){Store.d.micOk=true;Store.save()}else if(p!=='timeout')await micProblem(c,p);
@@ -2065,21 +2213,21 @@ async function sayLoop(c,ui,w,o){
       if(r.t==='result'){if(r.hit||ev.q.ok){ui.mode('idle');return 'ok'}ui.hear(ev.q.heard);bad=true}
       else if(r.t==='silence'){silent++;               /* เงียบ = ชวนใหม่ ไม่นับว่าผิด */
         if(S.classMode)continue;
-        if(silent>=3){idle=true;need=[th('พร้อมแล้ว แตะไมค์ แล้วพูดได้เลยนะ')]}
-        else need=[th(silent===1?'ลองพูดกับเราดูนะ':'ไม่ต้องรีบนะ พูดว่า'),gap(150),...model];continue}
+        if(silent>=3){idle=true;need=[ln_('ready')]}
+        else need=[ln_(silent===1?'quiet1':'quiet2'),gap(150),...model];continue}
       else if(r.t==='error'){await micProblem(c,r.code);need=model;continue}
-      else{await c.wait(200);continue}}
+      else{do await c.wait(250);while(document.hidden);continue}}
     if(bad){miss++;rec(w,'m');ui.mode('model');FX.soft();mark(target,false);mood('soothe',1600);
       if(miss>=max){
-        await speakOr([th('มาพูดพร้อมกันนะ หนึ่ง สอง'),gap(200),...model],{slow:true});await c.wait(1400);
-        mood('joy');await speakOr([th(pick(['ตั้งใจพูดดีมากเลย','พยายามได้เก่งมาก','เสียงน่ารักมากเลย']))]);box.clear();return 'help'}
-      const e3=await speakOr([th(pick(['เกือบแล้ว ลองอีกทีนะ','ใกล้แล้ว ฟังอีกทีนะ','เกือบถูกแล้ว เอาใหม่นะ']))]);ui.hear('');if(e3){box.push(e3);need=null;if(e3.t==='pass')return 'ok';continue}
+        const e4=await speakOr([ln_('together'),gap(200),...model],{slow:true});if(e4&&e4.t==='pass'){ui.mode('idle');return 'ok'}await c.wait(1400);
+        mood('joy');await speakOr([ln_('tried')]);box.clear();return 'help'}
+      const e3=await speakOr([ln_('almost')]);ui.hear('');if(e3){box.push(e3);need=null;if(e3.t==='pass')return 'ok';continue}
       need=model;slow=true}
   }
 }
 const PLAY={};
 PLAY.say=async c=>{
-  await micIntro(c);await intro(c);
+  await micIntro(c);
   const words=pickWords(S.cat,roundLen()),queue=words.map(w=>({w})),e=scr(''),p=div('play say'),d=dots(words.length),card=div('card'),cap=div('cap'),bud=div('bud',buddySVG(S.buddy)),mz=div('mz');
   p.append(d,card,cap,bud,mz);e.append(p);const ui=sayUI(c,e,mz);
   let first=true;
@@ -2087,7 +2235,7 @@ PLAY.say=async c=>{
     const {w,again}=queue[i];d.fill(Math.min(i,words.length));
     const letterTile=S.cat.tile==='letter';
     card.innerHTML=(letterTile?pic('letter:'+w.lt):pic(w.p))+(w.lt?`<div class="lt">${letterTile?pic(w.p):pic('letter:'+w.lt)}</div>`:'');card.classList.remove('in');void card.offsetWidth;card.classList.add('in');cap.innerHTML=capHTML(w);stage.dataset.word=w.w;
-    const lead=first?[th(S.classMode?'ฟังนะ แล้วพูดตาม':'ฟังเรานะ แล้วพูดตาม'),gap(200)]:again?[th('คำนี้อีกทีนะ'),gap(150)]:[];first=false;
+    const lead=first?[ln_(S.classMode?'listenAll':'listen'),gap(200)]:again?[ln_('again'),gap(150)]:[];first=false;
     if(S.classMode)await cue(c,i%2?'one':'all');
     const r=await sayTurn(c,ui,w,{others:S.cat.words.filter(x=>x.w!==w.w),max:again?1:3,target:card,first:[...lead,...wordParts(w)]});
     if(r==='ok'){FX.ok();mark(card,true);confetti();mood('joy');const t0=Date.now();TTS.speak(praise(7));await c.wait(1500-(Date.now()-t0))}
@@ -2096,20 +2244,17 @@ PLAY.say=async c=>{
   }
   d.fill(words.length);return words;
 };
-async function intro(){}
 
 /* ---------- ฟังแล้วแตะ ---------- */
-const askParts=(w,t)=>S.lang==='th'?[th(t),gap(80),...wordParts(w)]:S.grade===3?[en('Can you find'),...wordParts(w)]:[th(t),...wordParts(w)];
-const isParts=w=>S.lang==='th'?[th('อันนี้คือ'),...wordParts(w)]:[th('อันนี้คือ'),...wordParts(w)];
 PLAY.tap=async c=>{
   const words=pickWords(S.cat,roundLen()),e=scr(''),p=div('play tap'),d=dots(words.length),ar=div('area'),sd=div('side',buddySVG(S.buddy));p.append(d,ar,sd);e.append(p);
   for(let i=0;i<words.length;i++){const w=words[i];d.fill(i);ar.innerHTML='';await cue(c,'one');
     const opts=shuffle([w,...distract(S.cat,w,S.grade)]),g=div('grid');ar.append(g);stage.dataset.word=w.w;
     const ts=opts.map(o=>{const t=btn('tile',pic(tilePic(o)));t.dataset.w=o.w;if(o===w)t.dataset.ok=1;g.append(t);return t});
     const off=c.off.length;layGrid(c,ar,g,opts.length,{max:440,gap:22,py:12});
-    const ask=()=>TTS.speak(askParts(w,'แตะ'));c.repeat=ask;let miss=0,h=null;
+    const ask=()=>TTS.speak(askParts(w));c.repeat=ask;let miss=0,h=null;
     const hit=c.tap(ts,t=>{if(t.dataset.ok)return t;FX.soft();t.classList.remove('wob');void t.offsetWidth;t.classList.add('wob');mark(t,false);miss++;const o=opts[ts.indexOf(t)];
-      TTS.speak([...isParts(o),gap(200),...askParts(w,'ลองแตะ')]);if(miss>=2&&!h){const r=ts.find(x=>x.dataset.ok);r.classList.add('glow');h=handAt(r)}});
+      TTS.speak([...isParts(o),gap(200),ln_('retry'),gap(120),...askParts(w)]);if(miss>=2&&!h){const r=ts.find(x=>x.dataset.ok);r.classList.add('glow');h=handAt(r)}});
     ask();const t=await hit;ts.forEach(x=>x.dataset.lock=1);h&&h.remove();FX.ok();mark(t,true);confetti(20);mood('joy');await c.say([...praise(),gap(100),...wordParts(w)]);await c.wait(300);
     c.off.splice(off).forEach(f=>f())}
   d.fill(words.length);return words;
@@ -2127,8 +2272,8 @@ PLAY.balloon=async c=>{
     const n=bs.length,place=(k,j,t)=>{const s=k.s;k.b.style.transform=`translate(${(j+.5)*W()/n-s/2+Math.sin(t/1400+k.ph)*Math.min(14,(W()/n-s)/2)}px,${k.y}px)`};
     bs.forEach((k,j)=>{k.s=Math.min(190,Math.max(100,Math.min(W()/n*.9,H()*.4)));k.b.style.width=k.b.style.height=k.s+'px';k.y=H()*.62+((j*37)%60)});
     let last=performance.now(),run=true;const loop=t=>{if(!c.alive||!run)return;const dt=Math.min(60,t-last);last=t;bs.forEach((k,j)=>{if(k.pop)return;k.y-=dt/1000*(H()/15+8)*(k.up?7:1);if(k.y<-k.s*1.3&&!k.up)k.y=H()+10+rnd(60);place(k,j,t)});requestAnimationFrame(loop)};requestAnimationFrame(loop);
-    const ask=()=>TTS.speak(askParts(w,'แตะลูกโป่ง'));c.repeat=ask;let miss=0;
-    const hit=c.tap(bs.map(k=>k.b),b=>{const k=bs.find(x=>x.b===b);if(b.dataset.ok)return k;FX.soft();$('.pic',b).classList.add('wob');setTimeout(()=>$('.pic',b)&&$('.pic',b).classList.remove('wob'),500);mark(b,false);miss++;TTS.speak([...isParts(k.o),gap(200),...askParts(w,'ลองแตะ')]);if(miss>=2)$('.rnd',bs.find(x=>x.b.dataset.ok).b).style.boxShadow='0 0 0 9px #ffd21f'});
+    const ask=()=>TTS.speak([...askParts(w),gap(160),ln_('balloon')]);c.repeat=ask;let miss=0;
+    const hit=c.tap(bs.map(k=>k.b),b=>{const k=bs.find(x=>x.b===b);if(b.dataset.ok)return k;FX.soft();$('.pic',b).classList.add('wob');setTimeout(()=>$('.pic',b)&&$('.pic',b).classList.remove('wob'),500);mark(b,false);miss++;TTS.speak([...isParts(k.o),gap(200),ln_('retry'),gap(120),...askParts(w)]);if(miss>=2)$('.rnd',bs.find(x=>x.b.dataset.ok).b).style.boxShadow='0 0 0 9px #ffd21f'});
     ask();const k=await hit;k.pop=1;bs.forEach(x=>{x.b.dataset.lock=1;x.up=1});FX.pop();$('.bs',k.b).style.display='none';burst(k.b,BALC[bs.indexOf(k)%5]);mark(k.b,true);confetti(16);mood('joy');FX.ok();
     await c.say([...praise(),gap(80),...wordParts(w)]);await c.wait(200);run=false}
   d.fill(words.length);return words;
@@ -2137,29 +2282,32 @@ PLAY.balloon=async c=>{
 /* ---------- จับคู่เงา ---------- */
 const MASK={};
 const B64={};
-const toData=u=>B64[u]||(B64[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)})));
+const toData=u=>B64[u]||(B64[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=no;f.readAsDataURL(b)})).catch(e=>{delete B64[u];throw e}));   /* โหลดไม่สำเร็จให้ลองใหม่รอบหน้าได้ */
 /* ภาพใน SVG ที่เปิดเป็นรูปจะโหลดไฟล์ข้างนอกไม่ได้ จึงฝังไฟล์ img/ ลงไปก่อน */
 async function picFull(k){let t=picSrc(k);for(const u of new Set([...t.matchAll(/href="(img\/[^"]+)"/g)].map(m=>m[1])))t=t.split(`"${u}"`).join(`"${await toData(u)}"`);return t.replace(/ onerror="[^"]*"/g,'')}
-function maskOf(k){return MASK[k]||(MASK[k]=new Promise(async r=>{let src;try{src=location.protocol==='file:'?picSrc(k):await Promise.race([picFull(k),sleep(2500).then(()=>{throw 0})])}catch(e){return r(null)}const im=new Image(),t=setTimeout(()=>r(null),1500);im.onload=()=>{clearTimeout(t);try{const v=document.createElement('canvas');v.width=v.height=40;const g=v.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,40,40);const d=g.getImageData(0,0,40,40).data,m=new Uint8Array(1600);for(let i=0;i<1600;i++)m[i]=d[i*4+3]>90?1:0;r(m)}catch(e){r(null)}};im.onerror=()=>{clearTimeout(t);r(null)};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src)}))}
+function maskOf(k){const mk=lookNow+k;return MASK[mk]||(MASK[mk]=new Promise(async r=>{let src;try{src=location.protocol==='file:'?picSrc(k):await Promise.race([picFull(k),sleep(2500).then(()=>{throw 0})])}catch(e){return r(null)}const im=new Image(),t=setTimeout(()=>r(null),1500);im.onload=()=>{clearTimeout(t);try{const v=document.createElement('canvas');v.width=v.height=40;const g=v.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0,40,40);const d=g.getImageData(0,0,40,40).data,m=new Uint8Array(1600);for(let i=0;i<1600;i++)m[i]=d[i*4+3]>90?1:0;r(m)}catch(e){r(null)}};im.onerror=()=>{clearTimeout(t);r(null)};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src)}))}
 const iou=(a,b)=>{if(!a||!b)return 0;let x=0,y=0;for(let i=0;i<1600;i++){x+=a[i]&b[i];y+=a[i]|b[i]}return y?x/y:1};
 PLAY.shadow=async c=>{
   const words=pickWords(S.cat,roundLen()),e=scr(''),p=div('play tap'),d=dots(words.length),ar=div('area'),sd=div('side',buddySVG(S.buddy));p.append(d,ar,sd);e.append(p);
   const pool=[...new Set([...S.cat.words,...CONTENT[S.lang][S.grade].filter(k=>!k.no.includes('shadow')).flatMap(k=>k.words)].map(tilePic))],M={};
   await Promise.all(pool.map(async k=>M[k]=await maskOf(k)));c.chk();
   for(let i=0;i<words.length;i++){const w=words[i];d.fill(i);ar.innerHTML='';await cue(c,'one');
-    const mw=M[tilePic(w)],opts=shuffle([w,...distract(S.cat,w,S.grade,(x,o)=>iou(M[tilePic(x)],mw)<.74&&o.every(y=>iou(M[tilePic(x)],M[tilePic(y)])<.8))]);stage.dataset.word=w.w;
-    const slots=opts.map(o=>{const s=div('slot shadow',pic(tilePic(o)));s.style.position='absolute';s.dataset.w=o.w;if(o===w)s.dataset.ok=1;ar.append(s);return s});
-    const dr=btn('drag',pic(tilePic(w)),w.w);dr.id='drag';dr.style.position='absolute';ar.append(dr);let hx=0,hy=0,sz=100,busy=false;
+    const mw=M[tilePic(w)],far=(a,b)=>(x,o)=>iou(M[tilePic(x)],mw)<a&&o.every(y=>iou(M[tilePic(x)],M[tilePic(y)])<b);
+    /* เงาต้องต่างกันพอให้เด็กแยกได้ ถ้าหาไม่ครบค่อยผ่อนเกณฑ์ ไม่ให้เหลือเงาเดียวจนไม่มีให้เลือก */
+    let ds=distract(S.cat,w,S.grade,far(.74,.8));if(ds.length<S.grade)ds=distract(S.cat,w,S.grade,far(.86,.9));if(!ds.length)ds=distract(S.cat,w,1);
+    const opts=shuffle([w,...ds]);stage.dataset.word=w.w;
+    const slots=opts.map(o=>{const s=div('slot shadow',shPic(tilePic(o)));s.style.position='absolute';s.dataset.w=o.w;if(o===w)s.dataset.ok=1;ar.append(s);return s});
+    const dr=btn('drag',shPic(tilePic(w)),w.w);dr.id='drag';dr.style.position='absolute';ar.append(dr);let hx=0,hy=0,sz=100,busy=false;
     const off=c.off.length;
     c.size(()=>{const W=ar.clientWidth,H=ar.clientHeight,n=slots.length,g=18,land=W>H*1.25;
       if(land){const f=fit(n,W*.62,H-10,g,300);sz=f.s;const rows=Math.ceil(n/f.c);slots.forEach((s,j)=>{const r=Math.floor(j/f.c),k=j%f.c;s.style.width=s.style.height=sz+'px';s.style.left=W*.36+(W*.62-(f.c*sz+(f.c-1)*g))/2+k*(sz+g)+'px';s.style.top=(H-(rows*sz+(rows-1)*g))/2+r*(sz+g)+'px'});hx=W*.17-sz/2;hy=(H-sz)/2;if(hx<4)hx=4}
       else{const f=fit(n,W-8,H*.64,g,300);sz=Math.min(f.s,H*.3);const rows=Math.ceil(n/f.c);slots.forEach((s,j)=>{const r=Math.floor(j/f.c),k=j%f.c;s.style.width=s.style.height=sz+'px';s.style.left=(W-(f.c*sz+(f.c-1)*g))/2+k*(sz+g)+'px';s.style.top=r*(sz+g)+4+'px'});hx=(W-sz)/2;hy=H-sz-10}
       dr.style.width=dr.style.height=sz+'px';if(!busy){dr.style.left=hx+'px';dr.style.top=hy+'px'}});
-    const ask=()=>TTS.speak([th('ลาก'),...wordParts(w),th('ไปวางบนเงาที่เหมือนกัน')]);c.repeat=ask;
+    const ask=()=>TTS.speak([...wordParts(w),gap(120),ln_('shadow')]);c.repeat=ask;
     const done=new Promise(res=>{let sx,sy,bx=0,by=0,id=null,sel=false;
       const over=()=>{const a=dr.getBoundingClientRect(),x=a.left+a.width/2,y=a.top+a.height/2;let b=null,bd=sz*.72;slots.forEach(s=>{const r=s.getBoundingClientRect(),q=Math.hypot(r.left+r.width/2-x,r.top+r.height/2-y);if(q<bd){bd=q;b=s}});return b};
-      const drop=s=>{if(s&&s.dataset.ok){s.classList.remove('shadow');s.classList.add('done');dr.classList.add('gone');c.off.push(()=>0);res(s);return}
-        dr.style.transition='';dr.classList.add('back');void dr.offsetWidth;dr.style.transform='';setTimeout(()=>dr.classList.remove('back'),420);if(s){FX.soft();s.classList.add('wob');setTimeout(()=>s.classList.remove('wob'),520);mark(s,false);miss++;TTS.speak([th('เกือบแล้ว ลองเงาอื่นดูนะ')]);if(miss>=2)slots.find(x=>x.dataset.ok).classList.add('glow')}};let miss=0;
+      const drop=s=>{if(s&&s.dataset.ok){s.classList.remove('shadow');s.classList.add('done');dr.classList.add('gone');res(s);return}
+        dr.style.transition='';dr.classList.add('back');void dr.offsetWidth;dr.style.transform='';setTimeout(()=>dr.classList.remove('back'),420);if(s){FX.soft();s.classList.add('wob');setTimeout(()=>s.classList.remove('wob'),520);mark(s,false);miss++;TTS.speak([ln_('shadowNo')]);if(miss>=2)slots.find(x=>x.dataset.ok).classList.add('glow')}};let miss=0;
       c.on(dr,'pointerdown',ev=>{if(id!==null)return;id=ev.pointerId;try{dr.setPointerCapture(id)}catch(e){}sx=ev.clientX;sy=ev.clientY;busy=true;hn&&hn.remove();
         /* คว้าได้แม้ภาพกำลังลอยกลับ: เริ่มจากตำแหน่งที่เห็นจริง */
         const v=dr.getBoundingClientRect();dr.classList.remove('back');dr.style.transition='none';dr.style.transform='';const h0=dr.getBoundingClientRect();bx=v.left-h0.left;by=v.top-h0.top;dr.style.transform=`translate(${bx}px,${by}px)`;FX.tap();ev.preventDefault()});
@@ -2182,7 +2330,7 @@ PLAY.memory=async c=>{
     const deck=shuffle([...ws,...ws]),g=div('grid');ar.append(g);
     const cs=deck.map((w,i)=>{const b=btn('mc',`${pic('🎪','bk')}<div class="fr">${pic(tilePic(w))}</div>`,'การ์ด '+(i+1));b.dataset.w=w.w;g.append(b);return b});
     const off=c.off.length;layGrid(c,ar,g,deck.length,{max:290,gap:16,py:10});
-    const ask=()=>TTS.speak('เปิดการ์ดสองใบ หาภาพที่เหมือนกันนะ');c.repeat=ask;
+    const ask=()=>TTS.speak([ln_('memory')]);c.repeat=ask;
     if(first){await cue(c,'pair');ask();first=false}
     let open=[],left=n,lock=false;
     await new Promise(res=>cs.forEach((b,i)=>c.on(b,'click',()=>swallow((async()=>{
@@ -2211,14 +2359,14 @@ PLAY.trace=async c=>{
   const items=traceItems(),e=scr(''),p=div('play tap'),d=dots(items.length),ar=div('area'),sd=div('side',buddySVG(S.buddy));p.append(d,ar,sd);e.append(p);
   for(let i=0;i<items.length;i++){const it=items[i];d.fill(i);ar.innerHTML='';await cue(c,'one');
     const row=div('trow'),hint=it.w?div('thint tile',pic(it.w.p)):null;const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','-6 -6 212 212');sv.setAttribute('class','trace');sv.id='trace';
-    if(hint)row.append(hint);row.append(sv);ar.append(row);
+    if(hint)row.append(hint);row.append(sv);ar.append(row);const off=c.off.length;
     c.size(()=>{const land=ar.clientWidth>ar.clientHeight*1.15;row.style.flexDirection=land?'row':'column';const hs=hint?(land?Math.min(180,ar.clientWidth*.22):Math.max(88,ar.clientHeight*.18)):0;if(hint)hint.style.width=hint.style.height=hs+'px';const s=Math.min(land?ar.clientWidth-(hs?hs+16:0):ar.clientWidth,land?ar.clientHeight:ar.clientHeight-(hs?hs+16:0));sv.style.width=sv.style.height=s+'px'});
     const add=(t,a,par=sv)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);par.append(n);return n};
     const wd=it.lt&&S.lang==='th'?15:19,base={fill:'none','stroke-linecap':'round','stroke-linejoin':'round'};
     const ghost=it.st.map(q=>add('path',{...base,d:q,stroke:'#eadcc6','stroke-width':wd}));
     ghost.forEach(g=>add('path',{...base,d:g.getAttribute('d'),stroke:'#fff','stroke-width':2.4,'stroke-dasharray':'1 7'}));
     if(it.a){const s0=ghost[0].getPointAtLength(0),L=ghost[0].getTotalLength(),s1=ghost[0].getPointAtLength(L);if(it.b)add('g',{}).innerHTML=E_(it.b,+s1.x.toFixed(1),+s1.y.toFixed(1),30)}
-    const ask=()=>TTS.speak([th('ลากตามรอย'),...it.say,th('เริ่มที่จุดสีเขียว')]);c.repeat=ask;ask();
+    const ask=()=>TTS.speak([...it.say,gap(120),ln_('trace')]);c.repeat=ask;ask();
     for(let k=0;k<ghost.length;k++){const g=ghost[k],L=g.getTotalLength(),N=Math.max(6,Math.round(L/4)),pt=[...Array(N+1)].map((_,j)=>{const q=g.getPointAtLength(L*j/N);return[q.x,q.y]});
       const ink=add('path',{...base,stroke:'var(--c)','stroke-width':wd,d:''});const G=add('g',{});
       for(let j=10;j<N-3;j+=Math.max(9,Math.round(N/7))){const[a,b]=pt[j],[x,y]=pt[Math.min(N,j+2)],r=Math.atan2(y-b,x-a)*57.3;add('path',{d:'M-3.6 -4.2L2.6 0L-3.6 4.2',fill:'none',stroke:'#a8703a','stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round',transform:`translate(${a} ${b}) rotate(${r})`},G)}
@@ -2233,14 +2381,14 @@ PLAY.trace=async c=>{
         on('pointerdown',ev=>{if(id!==null)return;id=ev.pointerId;try{sv.setPointerCapture(id)}catch(e){}demo&&demo.remove();demo=null;mv(ev);ev.preventDefault()});on('pointermove',mv);
         const up=ev=>{if(ev.pointerId===id)id=null};on('pointerup',up);on('pointercancel',up)});
       c.chk();G.remove();hd.remove();FX.sticker()}
-    FX.ok();mark(ar,true);confetti(18);mood('joy');await c.say([...praise(),gap(80),...it.end]);await c.wait(300)}
+    FX.ok();mark(ar,true);confetti(18);mood('joy');await c.say([...praise(),gap(80),...it.end]);await c.wait(300);c.off.splice(off).forEach(f=>f())}
   d.fill(items.length);return items.map(x=>x.w).filter(Boolean);
 };
 
 /* ---------- ขยับตัวตามเสียง ---------- */
 PLAY.move=async c=>{
   const list=shuffle(MOVES[S.lang][S.grade]).slice(0,5),e=scr('move'),p=div('play tap'),d=dots(5),bud=div('bud',buddySVG(S.buddy)),bt=div(''),cap=div('cap'),be=div('beats','<i></i>'.repeat(8));bt.append(cap,be);bt.style.cssText='display:grid;justify-items:center;gap:8px';p.append(d,bud,bt);e.append(p);bud.append(div('floor'));const sv=$('.buddy',bud);
-  if(S.classMode)await cue(c,'move');await c.say('ดูเรานะ แล้วทำตาม');
+  if(S.classMode)await cue(c,'move');await c.say([ln_('move')]);
   for(let i=0;i<5;i++){const[t,mv,m]=list[i];d.fill(i);cap.innerHTML=`<span lang="${S.lang}">${esc(t)}</span><small>${esc(m)}</small>`;
     const say=()=>TTS.speak([{l:S.lang,t}]);c.repeat=say;await c.say([{l:S.lang,t}]);
     const steps=mv.split(' ');let prev='';
@@ -2270,37 +2418,43 @@ const BG={field:skyR('#7cc8f4','#bfe9fb')+sunB+cl(8,4,.22)+cl(48,8,.17)+hills('#
  space:skyR('#1c1650','#5a3fa8')+[...Array(34)].map((_,i)=>`<ellipse cx="${(i*37+7)%100}" cy="${(i*23+5)%84}" rx="${i%4?.35:.7}" ry="${i%4?.6:1.2}" fill="#fff" opacity="${i%3?.7:1}"/>`).join('')+C_(84,20,8,'#ff9f6b')+`<ellipse cx="84" cy="20" rx="13" ry="3" fill="none" stroke="#ffe3a8" stroke-width="1.6" transform="rotate(-14 84 20)"/>`+P_('M0 88Q50 72 100 88V100H0Z','#b7a6e8')+EL(26,90,5,1.8,'#9683d6')+EL(66,87,4,1.4,'#9683d6'),
  night:skyR('#1f2a6b','#6a6fc4')+[...Array(20)].map((_,i)=>`<ellipse cx="${(i*41+9)%100}" cy="${(i*17+4)%52}" rx=".5" ry=".85" fill="#fff6c9"/>`).join('')+C_(15,17,8,'#fff0ae')+hills('#4f8f7c','#3a7364')};
 /* ฉากยืดเต็มเวที แต่ให้ดวงอาทิตย์/เมฆ/ต้นไม้ไม่บิดเบี้ยว */
+const PBG={field:'field',hot:'hot',forest:'forest',pond:'pond',morning:'morning',hill:'hill',rice:'rice',rain:'rain',rainbow:'rainbow',sky:'sky',space:'space',sea:'sea',beach:'beach',night:'night',room:'room',dry:'dry'};
+const bgSvg=(n,t)=>`<svg class="bg" viewBox="0 0 100 100" preserveAspectRatio="none">${bgFor(BG[n],t)}</svg>`;
+/* ฉากหลังภาพจริง ถ้าโหลดไม่ได้กลับไปใช้ฉากที่วาด */
+const bgPic=(n,t)=>PBG[n]?`<img class="bg" src="img/p/bg/${PBG[n]}.webp" alt="" draggable="false" onerror="this.outerHTML=bgSvg('${n}',this.parentNode||stage)">`:bgSvg(n,t);
+/* ฉากที่เข้ากับหมวดคำ */
+const bgOf=w=>/things|home|class|toys|school|clothes|food|job|family/.test(w.cat)?'room':/sea$/.test(w.cat)?'sea':/ride|sky|weather/.test(w.cat)?'field':'forest';
 const bgFor=(b,t)=>{const a=Math.max(.8,t.clientWidth/Math.max(1,t.clientHeight));return b.replace(/<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" fill="(?!none)/g,(m,x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r/a}" ry="${r}" fill="`).replace(/scale\(([\d.]+)\)/g,(m,k)=>`scale(${k/a*1.2} ${k*1.2})`)};
 /* หน้าเลือก 1 อย่างจากหลายการ์ด (นิทาน / เพลงจังหวะ) */
 async function chooseCard(c,list,ask){const e=scr(''),g=div('grid');e.append(g);
   const ts=list.map((x,i)=>{const t=btn('tile',`${x.html}<span class="cap" lang="${S.lang}" style="font-size:clamp(17px,2.8vmin,26px)">${esc(x.n)}</span>`,x.n);t.dataset.i=i;t.style.gridTemplateRows='minmax(0,1fr) auto';g.append(t);return t});
   layGrid(c,e,g,ts.length,{px:28,py:20,max:360,gap:22});const say=()=>TTS.speak(ask);c.repeat=say;const w=c.tap(ts);say();const t=await w;FX.pop();TTS.stop();e.remove();c.repeat=null;return list[+t.dataset.i]}
 PLAY.story=async c=>{
-  const ks=[S.lang+S.grade,S.lang+S.grade+'b'].filter(k=>STORIES[k]),sk=ks.length>1?(await chooseCard(c,ks.map(k=>({k,n:STORIES[k].title,html:pic(STORIES[k].cover)})),'เลือกเรื่องที่อยากดูเลย')).k:ks[0];
+  const ks=[S.lang+S.grade,S.lang+S.grade+'b'].filter(k=>STORIES[k]),sk=ks.length>1?(await chooseCard(c,ks.map(k=>({k,n:STORIES[k].title,html:pic(STORIES[k].cover)})),sayT('pickStory'))).k:ks[0];
   const st=STORIES[sk];if(st.scenes.some(s=>s.say))await micIntro(c);
   const e=scr(''),p=div('play theater'),t=div('th'),row=div('stmic'),bud=div('bud',buddySVG(S.buddy)),sub=div('cap sub'),mz=div('mz');row.append(bud,sub,mz);const d=dots(st.scenes.length);p.append(d,t,row);e.append(p);
   t.innerHTML='<div class="val"></div><div class="cur l"></div><div class="cur r"></div><div class="wrld"></div>';const wr=$('.wrld',t);wr.style.cssText='position:absolute;inset:0';
   const ui=sayUI(c,row,mz);const ad=$('.adult',e);ui.mic.classList.add('gone');ad.classList.add('gone');
-  sub.innerHTML=`<span lang="${S.lang}">${esc(st.title)}</span>`;await c.say([th('โรงหนังนิทาน'),{l:S.lang,t:st.title}]);
-  const mk=(n,[k,x,y,s,a])=>{const q=btn('act',`<div class="in i-${a}">${pic(k)}</div>`,n);q.dataset.n=n;q.tabIndex=-1;q.pos=[x,y,s];wr.append(q);return q};
+  sub.innerHTML=`<span lang="${S.lang}">${esc(st.title)}</span>`;await c.say([ln_('cinema'),gap(100),{l:S.lang,t:st.title}]);
+  const mk=(n,[k,x,y,s,a])=>{const q=btn('act',`<div class="in i-${a}">${shPic(k)}</div>`,n);q.dataset.n=n;q.tabIndex=-1;q.pos=[x,y,s];wr.append(q);return q};
   const lay=()=>{const m=Math.min(t.clientWidth,t.clientHeight*1.1);$$('.act',wr).forEach(q=>{const[x,y,s]=q.pos;q.style.left=x+'%';q.style.top=y+'%';q.style.width=q.style.height=Math.max(s*m/100,q.classList.contains('can')?92:0)+'px'})};c.size(lay);
   for(let i=0;i<st.scenes.length;i++){const s=st.scenes[i];d.fill(i);if(i){t.classList.remove('op');await c.wait(900)}
-    wr.innerHTML=`<svg class="bg" viewBox="0 0 100 100" preserveAspectRatio="none">${bgFor(BG[s.bg],t)}</svg>`;const A={};for(const n in s.a)A[n]=mk(n,s.a[n]);lay();
+    wr.innerHTML=bgPic(s.bg,t);const A={};for(const n in s.a)A[n]=mk(n,s.a[n]);lay();
     sub.innerHTML=`<span lang="${S.lang}">${esc(s.t)}</span>${s.tr?`<small>${esc(s.tr)}</small>`:''}`;t.classList.add('op');
     const tell=[{l:S.lang,t:s.t}];stage.dataset.word=s.tap||s.say[0];await c.wait(700);
-    if(s.tap){const T=A[s.tap];c.repeat=()=>TTS.speak([...tell,th('แตะเลย')]);const hit=c.tap(Object.values(A),q=>{if(q===T)return q;FX.tap();const z=$('.in',q);z.classList.remove('d-shake');void z.offsetWidth;z.classList.add('d-shake')});T.classList.add('can');T.dataset.ok=1;lay();
-      let h=null;const tm=setTimeout(()=>{if(c.alive&&T.isConnected&&!T.dataset.lock)h=handAt(T)},1200);TTS.speak([...tell,gap(200),th('แตะเลย')]);await hit;clearTimeout(tm);h&&h.remove();T.classList.remove('can');Object.values(A).forEach(q=>q.dataset.lock=1);FX.pop()}
+    if(s.tap){const T=A[s.tap];c.repeat=()=>TTS.speak([...tell,gap(150),ln_('tapIt')]);const hit=c.tap(Object.values(A),q=>{if(q===T)return q;FX.tap();const z=$('.in',q);z.classList.remove('d-shake');void z.offsetWidth;z.classList.add('d-shake')});T.classList.add('can');T.dataset.ok=1;lay();
+      let h=null;const tm=setTimeout(()=>{if(c.alive&&T.isConnected&&!T.dataset.lock)h=handAt(T)},1200);TTS.speak([...tell,gap(200),ln_('tapIt')]);await hit;clearTimeout(tm);h&&h.remove();T.classList.remove('can');Object.values(A).forEach(q=>q.dataset.lock=1);FX.pop()}
     else{const[w,wp,ac]=s.say,W={w,p:wp,a:ac.split('|'),say:w};ad.classList.remove('gone');ui.mic.classList.remove('gone');ui.sync();
       await c.say(tell);if(S.classMode)await cue(c,'all');
       const b=div('card in',pic(wp));b.style.cssText='position:absolute;right:5%;top:12%;height:30%;padding:8px;border-radius:24px;z-index:8';t.append(b);
-      const r=await sayTurn(c,ui,W,{max:2,target:t,first:[th('พูดว่า'),...wordParts(W)]});ad.classList.add('gone');ui.mic.classList.add('gone');b.remove();
+      const r=await sayTurn(c,ui,W,{max:2,target:t,first:[ln_('repeat'),gap(80),...wordParts(W)]});ad.classList.add('gone');ui.mic.classList.add('gone');b.remove();
       if(r==='ok'){FX.ok();mark(t,true);confetti(16);mood('joy')}}
     c.repeat=null;
     for(const n in s.swap||{})$('.in',A[n]).innerHTML=pic(s.swap[n]);for(const n in s.add||{})A[n]=mk(n,s.add[n]);lay();
     for(const n in s.then||{}){const z=$('.in',A[n]),v=s.then[n],q=A[n];z.className='in';void z.offsetWidth;
       if(v==='roll'){q.pos=[74,72,q.pos[2]];z.classList.add('d-spin');q.style.left='74%';q.style.top='72%'}else if(v==='run'){q.pos=[52,58,q.pos[2]];q.style.left='52%';q.style.top='58%';z.classList.add('d-run')}else if(v==='up'){q.style.top='16%';q.pos=[q.pos[0],16,q.pos[2]];z.classList.add('d-spin')}else if(v==='down'){q.style.top='70%';q.pos=[q.pos[0],70,q.pos[2]]}else if(v==='out'){q.style.left='82%';q.pos=[82,66,q.pos[2]];q.style.zIndex=4}else if(v==='cover'){q.style.left='38%';q.style.top='36%';q.pos=[38,36,44];lay()}else z.classList.add('d-'+v)}
     await c.say(s.end?[{l:S.lang,t:s.end}]:praise());await c.wait(1300)}
-  d.fill(st.scenes.length);t.classList.remove('op');await c.say(S.lang==='th'?'จบแล้วจ้า':[en('The end!')]);await c.wait(500);return [{id:'story:'+sk}];
+  d.fill(st.scenes.length);t.classList.remove('op');await c.say(S.lang==='th'?[ln_('theEnd')]:[en('The end!')]);await c.wait(500);return [{id:'story:'+sk}];
 };
 
 /* ---------- จบรอบ / สมุดสติกเกอร์ / พักสายตา ---------- */
@@ -2310,9 +2464,9 @@ SCR.finish=async(c,a)=>{
   const has=new Set(Store.d.stickers),cand=[...(a.words||[]).map(w=>w.id),...shuffle(S.cat.words).map(w=>w.id),...CONTENT[S.lang][S.grade].flatMap(k=>k.words.map(w=>w.id))];
   const id=cand.find(x=>!has.has(x))||cand[0];Store.d.stickers.push(id);if(Store.d.stickers.length>400)Store.d.stickers.shift();Store.save();
   const e=scr('fin'),r=div('row',`<div class="bud">${buddySVG(S.buddy)}</div>`),g=btn('gift',`<div class="stk pic">${pic(stInfo(id).p)}</div>`,'สติกเกอร์ใหม่');g.id='gift';g.append(div('rays'));r.append(g);e.append(r);
-  const ask=()=>TTS.speak('ได้สติกเกอร์ใหม่แล้ว แตะเพื่อติดในสมุดนะ');c.repeat=ask;const w=c.tap([g]);FX.win();confetti(60);mood('joy',2600);
+  const ask=()=>TTS.speak([ln_('sticker')]);c.repeat=ask;const w=c.tap([g]);FX.win();confetti(60);mood('joy',2600);
   let h=null;setTimeout(()=>{if(c.alive&&g.isConnected)h=handAt(g)},2600);
-  swallow((async()=>{await c.wait(500);await c.say([...(S.lang==='th'?[th('ไชโย! เล่นจบแล้ว เก่งมากเลย')]:[en('Hooray! You did it!'),th('เก่งมากเลย')]),gap(150),th('ได้สติกเกอร์ใหม่ แตะเลย')])})());
+  swallow((async()=>{await c.wait(500);await c.say([S.lang==='th'?ln_('hooray'):en('Hooray! You did it!'),gap(150),ln_('sticker')])})());
   await w;h&&h.remove();FX.sticker();go('book',{id,game:a.game});
 };
 SCR.book=async(c,a)=>{
@@ -2321,8 +2475,8 @@ SCR.book=async(c,a)=>{
   const per=Math.max(12,Math.ceil((list.length+1)/6)*6);for(let i=list.length;i<per;i++)pg.append(div('st no'));
   const leave=f=>{if(S.need){S.need=false;go('rest',{next:f})}else f()};
   if(a.id){const bs=div('btns'),x=btn('big',IC.redo,'เล่นอีกครั้ง'),y=btn('big',IC.map,'กลับสวนสนุก');x.id='againBtn';y.id='mapBtn';bs.append(x,y);e.append(bs);
-    const ask=()=>TTS.speak('ติดแล้ว สวยจังเลย เล่นอีกที หรือกลับสวนสนุกดี');c.repeat=ask;const w=c.tap([x,y]);FX.sticker();ask();const t=await w;FX.pop();leave(t===x?()=>go('play',{game:a.game}):()=>go('map'))}
-  else{const ask=()=>TTS.speak(list.length?'นี่คือสติกเกอร์ของเรา แตะเพื่อฟังได้นะ':'ยังไม่มีสติกเกอร์ ไปเล่นเกมกันก่อนนะ');c.repeat=ask;ask()}
+    const ask=()=>TTS.speak([ln_('stuck')]);c.repeat=ask;const w=c.tap([x,y]);FX.sticker();ask();const t=await w;FX.pop();leave(t===x?()=>go('play',{game:a.game}):()=>go('map'))}
+  else{const ask=()=>TTS.speak([ln_(list.length?'book':'bookNo')]);c.repeat=ask;ask()}
 };
 SCR.rest=async(c,a)=>{
   const e=scr('move'),p=div('play tap'),sc=div('cap'),bud=div('bud',buddySVG(S.buddy)),bt=div('');p.append(sc,bud,bt);e.append(p);const sv=$('.buddy',bud);
@@ -2330,7 +2484,7 @@ SCR.rest=async(c,a)=>{
   const b=btn('big',IC.play,'เล่นต่อ');b.id='restGo';bt.append(b);const go2=c.tap([b]);let done=false;go2.then(()=>{done=true;if(c.alive)(a.next||(()=>go('map')))()});
   for(const[t,em,m,ms]of R){sc.innerHTML=`<svg class="pic" style="width:clamp(70px,13vh,120px);height:clamp(70px,13vh,120px);margin:auto" viewBox="0 0 100 100">${E_(em)}</svg><small>${t}</small>`;sv.classList.remove('mv-eyes','mv-stretch','mv-fly');m&&sv.classList.add(m);c.repeat=()=>TTS.speak(t);await c.say(t);
     if(m==='mv-eyes')for(const n of['หนึ่ง','สอง','สาม','สี่','ห้า']){await c.say(n);await c.wait(350)}await c.wait(ms)}
-  sv.classList.remove('mv-fly');mood('joy');c.repeat=()=>TTS.speak('สดชื่นแล้ว แตะปุ่ม เล่นต่อได้เลย');await c.repeat();b.classList.add('call');if(!done&&c.alive)handAt(b);
+  sv.classList.remove('mv-fly');mood('joy');c.repeat=()=>TTS.speak([ln_('rested')]);await c.repeat();b.classList.add('call');if(!done&&c.alive)handAt(b);
 };
 
 </script>
@@ -2366,7 +2520,7 @@ const JIGBG=[['#8fd8ff','#e3f7ff','#a9df7c','#6fbf55'],['#ffc6dc','#fff0f6','#ff
 PLAY.jigsaw=async c=>{
   const [C,R]=S.grade===1?[2,2]:S.grade===2?[3,2]:[3,3],N=S.grade===3?2:3,words=pickPics(S.cat,N),{d,ar,e}=gridShell('jig',words.length);
   for(let i=0;i<words.length;i++){const w=words[i],bg=JIGBG[i%3];sawWord(w);d.fill(i);ar.innerHTML='';await cue(c,'one');stage.dataset.word=w.w;
-    const id='jg'+i,scene=`<rect width="100" height="100" fill="${skyG(bg[0],bg[1])}"/>${C_(86,14,8,'#ffd84a')}${P_(cloudP,'#fff','transform="translate(2 -6) scale(.3)" opacity=".9"')}${P_('M0 74Q26 58 54 72T100 66V100H0Z',bg[2])}${P_('M0 86Q30 76 62 85T100 80V100H0Z',bg[3])}${G_('translate(9 7) scale(.82)',pic(w.p).replace(/^<svg[^>]*>|<\/svg>$/g,''))}`;
+    const id='jg'+i,scene=`<rect width="100" height="100" fill="${skyG(bg[0],bg[1])}"/>${C_(86,14,8,'#ffd84a')}${P_(cloudP,'#fff','transform="translate(2 -6) scale(.3)" opacity=".9"')}${P_('M0 74Q26 58 54 72T100 66V100H0Z',bg[2])}${P_('M0 86Q30 76 62 85T100 80V100H0Z',bg[3])}<image href="img/p/bg/${PBG[/sea$/.test(w.cat)?'sea':['field','hill','pond'][i%3]]}.webp" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>${G_('translate(9 7) scale(.82)',pic(w.p).replace(/^<svg[^>]*>|<\/svg>$/g,''))}`;
     const board=div('board',`<svg class="pic" viewBox="0 0 100 100" preserveAspectRatio="none">${scene}</svg>`);ar.append(board);
     const h=[...Array(R)].map(()=>[...Array(C-1)].map(()=>rnd(2)?1:-1)),v=[...Array(R-1)].map(()=>[...Array(C)].map(()=>rnd(2)?1:-1)),ps=[];
     for(let y=0;y<R;y++)for(let x=0;x<C;x++){
@@ -2376,13 +2530,15 @@ PLAY.jigsaw=async c=>{
     const slots=shuffle(ps.map((_,j)=>j));let L={};
     const off=c.off.length;
     const put=p=>{const {bx,by,cw,ch}=L,q=p.ok?[bx+p.x*cw,by+p.y*ch]:[p.hx,p.hy];p.el.style.width=cw*1.6+'px';p.el.style.height=ch*1.6+'px';p.el.style.left=q[0]-cw*.3+'px';p.el.style.top=q[1]-ch*.3+'px'};
-    c.size(()=>{const W=ar.clientWidth,H=ar.clientHeight,land=W>H*1.1,n=ps.length;let s,bx,by,tx,ty,tw,th_;
-      if(land){s=Math.min(H-20,W*.54);bx=10;by=(H-s)/2;tx=bx+s+16;ty=0;tw=W-tx;th_=H}else{s=Math.min(W-20,H*.56);bx=(W-s)/2;by=8;tx=0;ty=by+s+10;tw=W;th_=H-ty}
-      const cw=s/C,ch=s/R;L={bx,by,cw,ch,s};board.style.cssText=`left:${bx}px;top:${by}px;width:${s}px;height:${s}px`;
+    c.size(()=>{const W=ar.clientWidth,H=ar.clientHeight,land=W>H*1.1,n=ps.length;let s,bx,by,tx,ty,tw,th_,best,z0=1;
+      do{
+      if(land){s=Math.min(H-20,W*.54)*z0;bx=10;by=(H-s)/2;tx=bx+s+16;ty=0;tw=W-tx;th_=H}else{s=Math.min(W-20,H*.56)*z0;bx=(W-s)/2;by=8;tx=0;ty=by+s+10;tw=W;th_=H-ty}
+      var cw=s/C,ch=s/R;best=null;for(let k=1;k<=n;k++){const r=Math.ceil(n/k),q=Math.min(tw/k/cw,th_/r/ch);if(!best||q>best.q)best={k,r,q}}
+      z0*=.95}while(best.q<1&&z0>.68);
+      L={bx,by,cw,ch,s};board.style.cssText=`left:${bx}px;top:${by}px;width:${s}px;height:${s}px`;
       /* ถาดชิ้นส่วน: วางเรียงไม่ให้ออกนอกจอ ยอมซ้อนกันเล็กน้อยเมื่อที่แคบ */
-      let best=null;for(let k=1;k<=n;k++){const r=Math.ceil(n/k),q=Math.min(tw/k/cw,th_/r/ch);if(!best||q>best.q)best={k,r,q}}
       ps.forEach((p,j)=>{const o=slots[j],a=o%best.k,b=Math.floor(o/best.k),gx=tw/best.k,gy=th_/best.r;p.hx=Math.max(tx+2,Math.min(tx+tw-cw-2,tx+(a+.5)*gx-cw/2));p.hy=Math.max(ty+2,Math.min(ty+th_-ch-2,ty+(b+.5)*gy-ch/2));put(p)})});
-    const ask=()=>TTS.speak([th('ลากชิ้นส่วนมาต่อเป็นภาพ'),...wordParts(w)]);c.repeat=ask;let left=ps.length,hn=null,z=5;
+    const ask=()=>TTS.speak([ln_('jigsaw'),gap(150),...wordParts(w)]);c.repeat=ask;let left=ps.length,hn=null,z=5;
     const done=new Promise(res=>ps.forEach(p=>{let pid=null,sx,sy,miss=0;const el=p.el;
       const drop=()=>{const nx=p.hx+p.dx,ny=p.hy+p.dy,tx=L.bx+p.x*L.cw,ty=L.by+p.y*L.ch,near=Math.hypot(nx-tx,ny-ty)<Math.min(L.cw,L.ch)*.46;el.style.transition='transform .18s,left .18s,top .18s';el.style.transform='';
         if(near){p.ok=true;el.classList.add('ok');el.style.zIndex=2;put(p);FX.sticker();if(!--left)setTimeout(res,240)}
@@ -2408,17 +2564,17 @@ PLAY.missing=async c=>{
     const its=set.map(x=>{const t=div('tile',pic(x.p));t.dataset.w=x.w;g.append(t);return t});
     const off=c.off.length;const lay=(b,gr,n,max)=>layGrid(c,b,gr,n,{max,gap:14,py:8});box.classList.add('one');lay(top,g,k,300);
     /* 1) ดูและฟังชื่อทุกภาพ */
-    c.repeat=null;await c.say(i?'จำให้ดีนะ':'ดูภาพให้ดี แล้วจำไว้นะ');
+    c.repeat=null;await c.say([ln_(i?'look2':'look1')]);
     for(let j=0;j<k;j++){its[j].classList.add('glow');await c.say(wordParts(set[j]));await c.wait(160);its[j].classList.remove('glow')}
     await c.wait(500);
     /* 2) ปิดม่าน แล้วซ่อนหนึ่งภาพ */
-    const sh=div('shut',`<div style="width:min(30vmin,190px);height:min(36vmin,228px)">${buddySVG(S.buddy,'mv-eyes')}</div><span>หลับตาก่อนนะ</span>`);ar.append(sh);FX.whoosh();await c.say('หลับตาก่อนนะ หนึ่ง สอง สาม');
+    const sh=div('shut',`<div style="width:min(30vmin,190px);height:min(36vmin,228px)">${buddySVG(S.buddy,'mv-eyes')}</div><span>หลับตาก่อนนะ</span>`);ar.append(sh);FX.whoosh();await c.say([ln_('shut')]);
     const ix=set.indexOf(w);its[ix].innerHTML='?';its[ix].classList.add('q');
     const opts=shuffle([w,...distract(S.cat,w,2,(x,o)=>!set.some(y=>y.p===x.p||y.w===x.w))]),g2=div('grid');box.classList.remove('one');bot.append(g2);
     const ts=opts.map(o=>{const t=btn('tile',pic(o.p),'ตัวเลือก');t.dataset.w=o.w;if(o===w)t.dataset.ok=1;g2.append(t);return t});lay(bot,g2,ts.length,220);window.dispatchEvent(new Event('resize'));
     sh.remove();FX.spring();
-    const ask=()=>TTS.speak('ภาพไหนหายไปนะ แตะเลย');c.repeat=ask;let miss=0;
-    const hit=c.tap(ts,t=>{if(t.dataset.ok)return t;FX.soft();t.classList.remove('wob');void t.offsetWidth;t.classList.add('wob');mark(t,false);miss++;TTS.speak([...isParts(opts[ts.indexOf(t)]),gap(150),th('ไม่ใช่อันนี้ ลองอีกทีนะ')]);if(miss>=2)ts.find(x=>x.dataset.ok).classList.add('glow')});
+    const ask=()=>TTS.speak([ln_('gone')]);c.repeat=ask;let miss=0;
+    const hit=c.tap(ts,t=>{if(t.dataset.ok)return t;FX.soft();t.classList.remove('wob');void t.offsetWidth;t.classList.add('wob');mark(t,false);miss++;TTS.speak([...isParts(opts[ts.indexOf(t)]),gap(150),ln_('notIt')]);if(miss>=2)ts.find(x=>x.dataset.ok).classList.add('glow')});
     ask();const t=await hit;ts.forEach(x=>x.dataset.lock=1);its[ix].classList.remove('q');its[ix].innerHTML=pic(w.p);its[ix].classList.add('glow');FX.ok();mark(its[ix],true);confetti(22);mood('joy');await tellWord(c,w);await c.wait(300);c.off.splice(off).forEach(f=>f())}
   d.fill(rounds);return used;
 };
@@ -2432,12 +2588,12 @@ PLAY.box=async c=>{
     const n=9;card.innerHTML=`${pic(w.p)}<div class="wrapq">${'<button type="button">?</button>'.repeat(n)}</div>`;card.classList.remove('in');void card.offsetWidth;card.classList.add('in');
     const go_=btn('chip',E_svg('💡')+'รู้แล้ว ทายเลย!');go_.id='guess';cap.innerHTML='';cap.append(go_);go_.disabled=true;go_.style.opacity=.45;
     if(S.classMode)await cue(c,i%2?'one':'all');
-    const ask=()=>TTS.speak(i?'แตะเปิดทีละช่อง ข้างในคืออะไรนะ':'กล่องปริศนา แตะเปิดทีละช่อง ข้างในมีอะไรน้า');c.repeat=ask;ask();
+    const ask=()=>TTS.speak([ln_(i?'box2':'box1')]);c.repeat=ask;ask();
     const off=c.off.length,qs=$$('.wrapq button',card);let open=0;
     await new Promise(res=>{c.on(go_,'click',()=>{if(!go_.disabled){FX.pop();res()}});
-      qs.forEach((b,j)=>{b.setAttribute('aria-label','ช่องที่ '+(j+1));c.on(b,'click',()=>{if(b.classList.contains('x'))return;b.classList.add('x');FX.flip();open++;if(open>=2){go_.disabled=false;go_.style.opacity=1}if(open===3)TTS.speak('ใครรู้แล้วบ้าง');if(open>=n-1)setTimeout(res,350)})})});
+      qs.forEach((b,j)=>{b.setAttribute('aria-label','ช่องที่ '+(j+1));c.on(b,'click',()=>{if(b.classList.contains('x'))return;b.classList.add('x');FX.flip();open++;if(open>=2){go_.disabled=false;go_.style.opacity=1}if(open===3)TTS.speak([ln_('know')]);if(open>=n-1)setTimeout(res,350)})})});
     c.chk();c.off.splice(off).forEach(f=>f());cap.innerHTML='<span>นี่คืออะไรนะ</span>';
-    const r=await sayTurn(c,ui,w,{others:S.cat.words.filter(x=>x.w!==w.w),max:2,target:card,first:[th('ทายสิ นี่คืออะไร')]});
+    const r=await sayTurn(c,ui,w,{others:S.cat.words.filter(x=>x.w!==w.w),max:2,target:card,first:[ln_('guess')]});
     $$('.wrapq button',card).forEach((b,j)=>setTimeout(()=>b.classList.add('x'),j*35));cap.innerHTML=capHTML(w);FX.ok();mood('joy');if(r==='ok'){mark(card,true);confetti()}else FX.spring();
     await c.say(r==='ok'?[...praise(7),gap(120),...isParts(w)]:isParts(w));await c.wait(500);ui.box.clear()}
   d.fill(words.length);return words;
@@ -2448,18 +2604,20 @@ const E_svg=e=>`<svg viewBox="0 0 100 100" style="width:30px;height:30px;flex:no
 PLAY.torch=async c=>{
   const rounds=5,k=S.grade+3,words=pickPics(S.cat,rounds),{d,ar}=gridShell('tor',words.length);
   for(let i=0;i<words.length;i++){const w=words[i];sawWord(w);d.fill(i);ar.innerHTML='';await cue(c,'one');stage.dataset.word=w.w;
-    const its=shuffle([w,...distract(S.cat,w,k-1)]),n=div('night','<div class="dark"></div><div class="torch">'+pic('🔦')+'</div>');ar.append(n);n.tabIndex=0;n.setAttribute('aria-label','ห้องมืด ลากไฟฉายเพื่อค้นหา');
-    const el=its.map(o=>{const q=div('pod',pic(o.p));q.dataset.w=o.w;if(o===w)q.dataset.ok=1;n.prepend(q);return q}),off=c.off.length;let x=.5,y=.5,rad=100;
+    const its=shuffle([w,...distract(S.cat,w,k-1)]),n=div('night','<div class="nbg"></div><div class="dark"></div><div class="torch">'+pic('🔦','',1)+'</div>');ar.append(n);n.tabIndex=0;n.setAttribute('aria-label','ห้องมืด ลากไฟฉายเพื่อค้นหา');
+    const el=its.map(o=>{const q=div('pod',pic(o.p));q.dataset.w=o.w;if(o===w)q.dataset.ok=1;$('.nbg',n).after(q);return q}),off=c.off.length;let x=.5,y=.5,rad=100,lit=false;
     const jit=its.map(()=>[Math.random(),Math.random()]);
     const light=(a,b)=>{x=a;y=b;n.style.setProperty('--x',a*100+'%');n.style.setProperty('--y',b*100+'%')};
-    c.size(()=>{const W=n.clientWidth,H=n.clientHeight,f=fit(its.length,W-20,H-20,8,230,60),R=Math.ceil(its.length/f.c),s=Math.min(f.s*.86,200);rad=Math.max(74,s*.82);n.style.setProperty('--r',rad+'px');
-      el.forEach((q,j)=>{const cl=j%f.c,r=Math.floor(j/f.c),inR=Math.min(f.c,its.length-r*f.c),gx=W/inR,gy=H/R;q.style.width=q.style.height=s+'px';q.style.left=cl*gx+Math.max(0,gx-s)*(.15+.7*jit[j][0])+'px';q.style.top=r*gy+Math.max(0,gy-s)*(.15+.7*jit[j][1])+'px'})});
-    light(.5,.5);const ask=()=>TTS.speak([th('ส่องไฟหา'),...wordParts(w),th('ให้เจอนะ')]);c.repeat=ask;ask();
-    let hn=i===0?handAt(n):null,miss=0,hint=null;
+    c.size(()=>{const W=n.clientWidth,H=n.clientHeight,f=fit(its.length,W-16,H-16,6,380,72,.94),R=Math.ceil(its.length/f.c),s=Math.max(72,f.s*.97);rad=Math.max(88,s*.72);n.style.setProperty('--r',rad+'px');if(!$('.bg',n))$('.nbg',n).innerHTML=bgPic(bgOf(w),n);
+      el.forEach((q,j)=>{const cl=j%f.c,r=Math.floor(j/f.c),inR=Math.min(f.c,its.length-r*f.c),gx=W/inR,gy=H/R;q.style.width=q.style.height=s+'px';q.style.left=cl*gx+Math.max(0,gx-s)*(.15+.7*jit[j][0])+'px';q.style.top=r*gy+Math.max(0,gy-s)*(.15+.7*jit[j][1])+'px'});
+      /* เริ่มโดยส่องไปที่ภาพหนึ่ง (ที่ยังไม่ใช่คำตอบ) เด็กจะเห็นทันทีว่ามีภาพซ่อนอยู่ */
+      if(!lit){lit=true;const q=el.find(z=>!z.dataset.ok)||el[0];light((q.offsetLeft+s/2)/W,(q.offsetTop+s/2)/H)}});
+    const ask=()=>TTS.speak([ln_('torch'),gap(120),...askParts(w)]);c.repeat=ask;ask();
+    let hn=i===0?handAt($('.torch',n)):null,miss=0,hint=null;
     await new Promise(res=>{let id=null,mx=0,sx=0,sy=0,over=null,t0=0;
       const pos=ev=>{const r=n.getBoundingClientRect();return[Math.max(0,Math.min(1,(ev.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(ev.clientY-r.top)/r.height))]};
       const under=()=>{const r=n.getBoundingClientRect(),X=r.left+x*r.width,Y=r.top+y*r.height;return el.find(q=>{const b=q.getBoundingClientRect();return X>b.left&&X<b.right&&Y>b.top&&Y<b.bottom})};
-      const choose=q=>{if(!q)return;if(q.dataset.ok){res();return}FX.soft();q.classList.add('wob');setTimeout(()=>q.classList.remove('wob'),520);const o=its[el.indexOf(q)];TTS.speak([...isParts(o),gap(150),th('ยังไม่ใช่ ส่องหาอีกทีนะ')]);if(++miss>=2)el.find(z=>z.dataset.ok).classList.add('hintp')};
+      const choose=q=>{if(!q)return;if(q.dataset.ok){res();return}FX.soft();q.classList.add('wob');setTimeout(()=>q.classList.remove('wob'),520);const o=its[el.indexOf(q)];TTS.speak([...isParts(o),gap(150),ln_('torchNo')]);if(++miss>=2)el.find(z=>z.dataset.ok).classList.add('hintp')};
       const mv=ev=>{if(id===null&&ev.pointerType!=='mouse')return;if(id!==null&&ev.pointerId!==id)return;light(...pos(ev));if(id!==null)mx=Math.max(mx,Math.hypot(ev.clientX-sx,ev.clientY-sy));const u=under();if(u!==over){over=u;t0=performance.now();if(u)FX.tick()}};
       c.on(n,'pointerdown',ev=>{if(id!==null)return;id=ev.pointerId;mx=0;sx=ev.clientX;sy=ev.clientY;hn&&hn.remove();hn=null;try{n.setPointerCapture(id)}catch(e){}light(...pos(ev));over=under();t0=performance.now();ev.preventDefault()});
       c.on(n,'pointermove',mv);
@@ -2481,7 +2639,7 @@ const Clap={st:null,on:false,
       const buf=new Float32Array(512);let avg=.004,lastT=0;this.on=true;const loop=()=>{if(!this.on||this.st!==st)return;an.getFloatTimeDomainData(buf);let e=0;for(const v of buf)e+=v*v;e=Math.sqrt(e/512);const t=performance.now();if(e>Math.max(.02,avg*4.5)&&t-lastT>160){lastT=t;cb(t-25)}avg+=(e-avg)*(e>avg?.04:.12);requestAnimationFrame(loop)};loop();return true}catch(e){return false}},
   stop(){this.on=false;if(this.st){this.st.getTracks().forEach(t=>t.stop());try{this.src.disconnect()}catch(e){}this.st=null}}};
 PLAY.rhythm=async c=>{
-  const list=RHYMES[S.lang+S.grade],R=list.length>1?await chooseCard(c,list.map(r=>({...r,html:pic(r.p)})),'เลือกจังหวะที่อยากเล่นเลย'):list[0];
+  const list=RHYMES[S.lang+S.grade],R=list.length>1?await chooseCard(c,list.map(r=>({...r,html:pic(r.p)})),sayT('pickRhyme')):list[0];
   c.off.push(()=>Clap.stop());
   const e=scr(''),p=div('rh'),ln=div('ln'),bud=div('bud',buddySVG(S.buddy)),pw=div('bud'),pad=btn('pad',E_big('🥁'),'กลอง: แตะตามจังหวะ'),ft=div('ft','<div class="meter"><i></i></div>');pad.id='pad';pw.append(pad);
   const slow=btn('chip',E_svg('🐢')+'ช้าลง'),clap=btn('chip',E_svg('👏')+'ฟังเสียงปรบมือ');slow.id='slowBtn';clap.id='clapBtn';ft.append(slow);const canClap=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.isSecureContext);if(canClap)ft.append(clap);
@@ -2499,10 +2657,10 @@ PLAY.rhythm=async c=>{
   if(Store.d.set.clap&&canClap)swallow(setClap(true));
   const lines=R.l.map(([t,b])=>({t,b:b.split('/').map(x=>({clap:x[0]==='*',s:x.replace('*','')}))}));
   const show=l=>{ln.innerHTML='';return l.b.map(b=>{const q=div('bt',`<span lang="${S.lang}">${esc(b.s)}</span>${b.clap?IC.clap:'<svg viewBox="0 0 100 100"></svg>'}`);ln.append(q);return q})};
-  show(lines[0]);if(S.classMode)await cue(c,'all');c.repeat=()=>TTS.speak([{l:S.lang,t:lines.map(x=>x.t).join(S.lang==='th'?' ':'. ')}]);await c.say('ฟังก่อนนะ แล้วพูดตาม ปรบมือไปด้วย');
+  show(lines[0]);if(S.classMode)await cue(c,'all');c.repeat=()=>TTS.speak(lines.flatMap(x=>[{l:S.lang,t:x.t},gap(140)]));await c.say([ln_('rhythm')]);
   let ref=null;
   /* พูด 1 วรรคให้พอดี 4 จังหวะ: วัดเวลาจริงของเสียงในเครื่องแล้วปรับความเร็วให้ */
-  const sing=async(l,ms)=>{const est=ref||(S.lang==='th'?l.t.replace(/[\u0e30-\u0e3a\u0e47-\u0e4e\s]/g,'').length*105:l.t.length*66),r=Math.max(.6,Math.min(1.55,est/(ms*3.7))),t=performance.now();await c.say([{l:S.lang,t:l.t}],{rate:r});const d=performance.now()-t;if(synth&&S.sound&&d>350)ref=(ref?ref*.4:0)+(d-80)*r*(ref?.6:1)};
+  const sing=async(l,ms)=>{const est=ref||(S.lang==='th'?l.t.replace(/[\u0e30-\u0e3a\u0e47-\u0e4e\s]/g,'').length*105:l.t.length*66),r=Math.max(.6,Math.min(1.55,est/(ms*3.7))),t=performance.now(),p1={l:S.lang,t:l.t};if(Clips.has(p1)){const D=await clipLen(p1);c.chk();return c.say([p1],{beat:D?D/(ms*3.75/1000):1})}await c.say([p1],{rate:r});const d=performance.now()-t;if(synth&&S.sound&&d>350)ref=(ref?ref*.4:0)+(d-80)*r*(ref?.6:1)};
   /* 1 ห้องเพลง = 4 จังหวะ ใช้นาฬิกาจริง ไม่สะสมความคลาดเคลื่อน */
   const bar=async(els,l,ms,o)=>{const t0=performance.now()+40;beats=l.b.map((b,i)=>({t:t0+i*ms,clap:b.clap,el:els[i],ms}));live=!!o.live;
     if(o.live)for(let i=0;i<4;i++){if(l.b[i].clap){if(!Clap.on)FX.drum(.04+i*ms/1000,.6);else FX.n(170,.04+i*ms/1000,.16,'sine',.35)}else FX.shaker(.04+i*ms/1000)}
@@ -2510,7 +2668,7 @@ PLAY.rhythm=async c=>{
       if(performance.now()-t0>=ms*4-10)return res();requestAnimationFrame(f)};f()});els.forEach(q=>q.classList.remove('on'));c.chk()};
   const rounds=2;total=lines.reduce((a,l)=>a+l.b.filter(b=>b.clap).length,0)*rounds;
   for(let r=0;r<rounds;r++){
-    if(r)await c.say('เก่งมาก เอาอีกรอบ เร็วขึ้นนิดนึงนะ');
+    if(r)await c.say([ln_('faster')]);
     for(const n of['3','2','1']){const q=div('count',n);q.setAttribute('aria-hidden','true');stage.append(q);FX.beat(n==='1'?1:0);await c.wait(480);q.remove()}
     bs.classList.add('mv-clap');
     for(const l of lines){const ms=60000/(R.bpm*spd*(r?1.08:1)*(S.classMode?.92:1)),els=show(l);bs.style.setProperty('--b',ms+'ms');
@@ -2518,8 +2676,10 @@ PLAY.rhythm=async c=>{
       turn('go');await bar(els,l,ms,{live:1});await c.wait(Math.min(180,ms*.25));live=false}
     bs.classList.remove('mv-clap')}
   const q=hits/total,stars=q>=.7?3:q>=.35?2:1;p.dataset.turn='';tn.remove();ln.innerHTML=[0,1,2].map(i=>`<div class="bt" style="opacity:${i<stars?1:.35}">${IC.star}</div>`).join('');$$('.bt svg',ln).forEach(x=>x.style.cssText='width:clamp(54px,11vmin,96px);height:clamp(54px,11vmin,96px)');
-  FX.ok();confetti(40);mood('joy',2400);c.repeat=null;await c.say(stars===3?'สุดยอดไปเลย จังหวะเป๊ะมาก':stars===2?'เก่งมาก สนุกจังเลย':'สนุกจังเลย เล่นบ่อยๆ จะยิ่งเก่งนะ');await c.wait(500);return [];
+  FX.ok();confetti(40);mood('joy',2400);c.repeat=null;await c.say([ln_('star'+stars)]);await c.wait(500);return [];
 };
+/* ความยาวคลิป (วินาที) */
+const clipLen=async p=>{try{const u=await Clips.get(p),a=new Audio();return await Promise.race([new Promise(r=>{a.onloadedmetadata=()=>r(a.duration);a.onerror=()=>r(0);a.src=u}),sleep(1500).then(()=>0)])}catch(e){return 0}};
 const E_big=e=>`<svg viewBox="0 0 100 100" aria-hidden="true">${E_(e,50,50,82)}</svg>`;
 </script>
 <script>
@@ -2633,7 +2793,7 @@ SCR.wheel=async(c,a)=>{
     FX.ok();await c.wait(380);busy=false;reveal(w)};
   const reveal=w=>{cur_=w;const s=div('show',`<div class="bigp">${pic(w.p)}</div><div class="cap" style="visibility:hidden">${capHTML(w)}</div><div class="fx" style="justify-content:center"><button type="button" class="tb s" id="wSay" style="min-height:76px;font-size:20px">ฟังเสียง</button><button type="button" class="tb" id="wCnt" style="min-height:76px;font-size:20px">3 2 1 พูดพร้อมกัน</button><button type="button" class="tb" id="wOk" style="min-height:76px;font-size:20px;background:#23853d;box-shadow:0 4px 0 #176b30">พูดได้แล้ว</button><button type="button" class="tb r" id="wNo" style="min-height:76px;font-size:20px">ฝึกอีก</button></div>`);x.append(s);const cp=$('.cap',s);let run=0;
     const say=()=>{cp.style.visibility='';return TTS.speak(wordParts(w))};c.repeat=say;
-    const count=async()=>{const k=++run,ok=()=>c.alive&&k===run&&cur_===w;if(!await TTS.speak('นี่คืออะไรนะ'))if(!ok())return;for(const n of['3','2','1']){if(!ok())return;$$('.count').forEach(z=>z.remove());const q=div('count',n);x.append(q);FX.beat(n==='1'?1:0);await sleep(620);q.remove()}
+    const count=async()=>{const k=++run,ok=()=>c.alive&&k===run&&cur_===w;if(!await TTS.speak([ln_('what')]))if(!ok())return;for(const n of['3','2','1']){if(!ok())return;$$('.count').forEach(z=>z.remove());const q=div('count',n);x.append(q);FX.beat(n==='1'?1:0);await sleep(620);q.remove()}
       if(!ok())return;const q=div('count','พูด!');q.style.fontSize='min(26vmin,190px)';x.append(q);FX.pop();setTimeout(()=>q.remove(),900);if(!T.auto)return;await sleep(2400);if(ok())say()};
     const end=k=>{if(cur_!==w)return;run++;TTS.stop();rec(w,k);if(k==='o'){FX.ok();confetti(44)}else FX.soft();if(T.norep&&k==='o')left=left.filter(z=>z!==w);cur_=null;c.repeat=null;$$('.count',x).forEach(z=>z.remove());s.remove();build()};
     $('#wSay',s).onclick=()=>{run++;say()};$('#wCnt',s).onclick=()=>swallow(count());$('#wOk',s).onclick=()=>end('o');$('#wNo',s).onclick=()=>end('h');c.end=end;swallow(count())};
@@ -2700,9 +2860,11 @@ function tabVideo(p,c){
 
 /* ---------- แท็บ: เสียงพูด ---------- */
 const pressed=(host,sel,on)=>$$(sel,host).forEach(b=>b.setAttribute('aria-pressed',on(b)));
+const DEMO_EN='Hello! This is an apple. Can you say it?',clipOk=l=>Clips.has(l==='th'?th(SAY.demo[0]):en(DEMO_EN));
 function tabVoice(p){TTS.scan();
-  p.innerHTML=`<h2>เสียงพูด</h2><p class="sub2">เสียงมาจากเครื่องที่ใช้อยู่ จำนวนเสียงจึงต่างกันไปในแต่ละเครื่อง เสียงที่มีป้าย “เป็นธรรมชาติ” จะฟังเหมือนคนที่สุด</p><h3>บุคลิกเสียง</h3><div class="opt" id="vS"></div><h3>ความเร็ว</h3><div class="opt" id="vR"></div><div id="vT"></div><div id="vE"></div><h3>เพิ่มเสียงที่ดีขึ้น (ฟรี)</h3><ul class="sub2" style="padding-left:20px;margin:0"><li><b>iPad / iPhone:</b> การตั้งค่า › การช่วยการเข้าถึง › เนื้อหาที่พูด (หรือ อ่านและพูด) › เสียง แล้วโหลดเสียงแบบคุณภาพสูง</li><li><b>Android:</b> ตั้งค่า › การแปลงข้อความเป็นคำพูด › ติดตั้งข้อมูลเสียง</li><li><b>Windows:</b> เปิดด้วย Microsoft Edge จะมีเสียงธรรมชาติภาษาไทยให้เลือกเมื่อต่ออินเทอร์เน็ต</li></ul>`;
-  const st=Store.d.set,demo=l=>TTS.speak(l==='en'?[en('Hello! This is an apple. Can you say it?')]:'สวัสดีจ้า วันนี้เรามาพูดคำว่า ช้าง กันนะ เก่งมากเลย');
+  p.innerHTML=`<h2>เสียงพูด</h2>${Clips.ids.size?`<label class="set"><span>ใช้เสียงครูที่บันทึกไว้ในเว็บ (แนะนำ) <small class="sub2">พูดเป็นประโยคเหมือนคน และเสียงเหมือนกันทุกเครื่อง</small></span><input type="checkbox" id="vC" ${Store.d.set.clip!==false?'checked':''}></label>`:''}<p class="sub2">${Clips.ids.size?'ตัวเลือกด้านล่างใช้กับเสียงของเครื่อง ซึ่งจะพูดแทนเฉพาะคำที่ครูเพิ่มเอง หรือเมื่อปิดเสียงที่บันทึกไว้ ':''}จำนวนเสียงของเครื่องต่างกันไปในแต่ละเครื่อง เสียงที่มีป้าย “เป็นธรรมชาติ” จะฟังเหมือนคนที่สุด</p><h3>บุคลิกเสียง</h3><div class="opt" id="vS"></div><h3>ความเร็ว</h3><div class="opt" id="vR"></div><div id="vT"></div><div id="vE"></div><h3>เพิ่มเสียงที่ดีขึ้น (ฟรี)</h3><ul class="sub2" style="padding-left:20px;margin:0"><li><b>iPad / iPhone:</b> การตั้งค่า › การช่วยการเข้าถึง › เนื้อหาที่พูด (หรือ อ่านและพูด) › เสียง แล้วโหลดเสียงแบบคุณภาพสูง</li><li><b>Android:</b> ตั้งค่า › การแปลงข้อความเป็นคำพูด › ติดตั้งข้อมูลเสียง</li><li><b>Windows:</b> เปิดด้วย Microsoft Edge จะมีเสียงธรรมชาติภาษาไทยให้เลือกเมื่อต่ออินเทอร์เน็ต</li></ul>`;
+  const st=Store.d.set,demo=l=>TTS.speak(l==='en'?[en(DEMO_EN)]:SAY.demo[0]);
+  const vc=$('#vC',p);if(vc)vc.onchange=()=>{unlock();st.clip=vc.checked;Store.save();demo('th')};
   const vs=$('#vS',p);for(const k in STYLES){const b=btn('',`<svg viewBox="0 0 100 100" aria-hidden="true">${E_(STYLES[k].i)}</svg>${STYLES[k].n}`);b.dataset.v=k;b.onclick=()=>{unlock();st.style=k;Store.save();pressed(vs,'button',z=>z.dataset.v===st.style);demo('th')};vs.append(b)}pressed(vs,'button',z=>z.dataset.v===st.style);
   const vr=$('#vR',p);for(const[n,v]of[['ช้า',.85],['ปกติ',1],['เร็วขึ้นนิด',1.12]]){const b=btn('',n);b.style.minHeight='54px';b.dataset.v=v;b.onclick=()=>{unlock();st.speed=v;Store.save();pressed(vr,'button',z=>+z.dataset.v===st.speed);demo('th')};vr.append(b)}pressed(vr,'button',z=>+z.dataset.v===st.speed);
   const list=(host,l)=>{const L=TTS.list[l],all=host.dataset.all;host.innerHTML=`<h3>เสียง${LN[l]}</h3>`;if(!L.length){host.insertAdjacentHTML('beforeend',`<p class="note">เครื่องนี้ยังไม่มีเสียงภาษา${LN[l]} ดูวิธีติดตั้งด้านล่าง ระหว่างนี้คุณครูอ่านคำใต้ภาพให้เด็กฟังแทนได้</p>`);return}
@@ -2729,7 +2891,7 @@ function tabListen(p,c){const st=Store.d.set;
 /* ---------- แท็บ: คำที่ต้องฝึก ---------- */
 const sayStat=()=>Object.entries(Store.d.say).map(([id,r])=>({w:WORD(id),r})).filter(x=>x.w&&x.r&&typeof x.r==='object').map(x=>{const o=+x.r.o||0,m=+x.r.m||0,h=+x.r.h||0,n=o+m+h;return{...x,o,m,h,n,p:n?o/n:1,weak:x.r.l===0||(m+h>=2&&o/n<.5)}});
 function practice(ws,game){const w0=ws[0],k=CATS[w0.cat],words=ws.filter(w=>w.lang===w0.lang).slice(0,12);for(const w of shuffle(k.words))if(words.length<4&&!words.some(z=>z.w===w.w))words.push(w);
-  S.lang=k.lang;S.grade=k.grade;S.cat={id:'fix',name:'คำที่ต้องฝึก',lang:k.lang,grade:k.grade,no:['shadow'],words};unlock();lead('มาฝึกคำที่ยังพูดไม่ได้กันนะ');go('play',{game})}
+  S.lang=k.lang;S.grade=k.grade;S.cat={id:'fix',name:'คำที่ต้องฝึก',lang:k.lang,grade:k.grade,no:['shadow'],words};unlock();lead(sayT('practice'));go('play',{game})}
 function tabWeak(p){const A=sayStat(),W=A.filter(x=>x.weak).sort((a,b)=>a.p-b.p||b.n-a.n),G=A.filter(x=>!x.weak);
   p.innerHTML=`<h2>คำที่เด็กยังพูดไม่ได้</h2><p class="sub2">นับจากเกมที่ต้องพูดและวงล้อในเครื่องนี้ รวมทุกคนที่ใช้เครื่อง เก็บเฉพาะจำนวนครั้ง ไม่เก็บเสียงหรือชื่อเด็ก</p><div class="fx" id="kB"></div><div id="kL"></div><h3>พูดได้แล้ว ${G.length} คำ</h3><p class="sub2">${G.slice(0,60).map(x=>esc(x.w.w)).join(' · ')||'ยังไม่มีข้อมูล'}</p>${A.length?'<button type="button" class="tb r" id="kC">ล้างสถิติการพูด</button>':''}`;
   const L=$('#kL',p),B=$('#kB',p);if(!W.length)L.innerHTML=`<p class="note">${A.length?'ตอนนี้ไม่มีคำที่ต้องฝึกเพิ่ม':'ยังไม่มีข้อมูล ลองเล่นเกม “พูดให้ถูก” หรือหมุนวงล้อก่อน แล้วกลับมาดูที่นี่'}</p>`;
@@ -2740,7 +2902,7 @@ function tabWeak(p){const A=sayStat(),W=A.filter(x=>x.weak).sort((a,b)=>a.p-b.p|
 
 /* ---------- แท็บ: สำรองข้อมูล ---------- */
 const num=(v,max=1e6)=>Number.isFinite(+v)?Math.max(0,Math.min(max,Math.floor(+v))):0;
-const cleanSet=x=>{const o={};if(!x||typeof x!=='object')return o;if([1,2,3].includes(x.strict))o.strict=x.strict;for(const k of['relax','heard'])if(typeof x[k]==='boolean')o[k]=x[k];if(typeof x.style==='string'&&has(STYLES,x.style))o.style=x.style;if([.85,1,1.12].includes(x.speed))o.speed=x.speed;return o};
+const cleanSet=x=>{const o={};if(!x||typeof x!=='object')return o;if([1,2,3].includes(x.strict))o.strict=x.strict;for(const k of['relax','heard','clap','clip'])if(typeof x[k]==='boolean')o[k]=x[k];if(typeof x.look==='string'&&has(LOOKN,x.look))o.look=x.look;if(typeof x.style==='string'&&has(STYLES,x.style))o.style=x.style;if([.85,1,1.12].includes(x.speed))o.speed=x.speed;return o};
 const cleanProg=x=>{if(!x||typeof x!=='object')return null;const id=k=>typeof k==='string'&&k.length<90&&(k.startsWith('story:')?has(STORIES,k.slice(6)):has(CATS,k.split(':')[0])),o={stickers:[],seen:{},say:{}};if(Array.isArray(x.stickers))o.stickers=x.stickers.filter(id).slice(-400);
   if(x.seen&&typeof x.seen==='object')for(const k in x.seen)if(id(k))o.seen[k]=num(x.seen[k]);if(x.say&&typeof x.say==='object')for(const k in x.say)if(id(k)&&x.say[k]&&typeof x.say[k]==='object'){const r=x.say[k];o.say[k]={o:num(r.o),m:num(r.m),h:num(r.h),l:r.l?1:0,t:num(r.t)}}return o};
 function packData(prog){const d=Custom.d,used=new Set([...d.words,...Object.values(d.edit)].map(x=>x.p).filter(k=>k&&k.startsWith('img:')).map(k=>k.slice(4))),photos={};used.forEach(i=>{if(PHOTO[i])photos[i]=PHOTO[i]});
@@ -2750,7 +2912,7 @@ function readPack(t){if(t.length>6e7)throw Error('ไฟล์ใหญ่เก
   if(!j||typeof j!=='object'||j.app!=='suansanuk')throw Error('ไฟล์นี้ไม่ใช่ไฟล์สำรองของสวนสนุกช่างพูด');if(num(j.v)>1)throw Error('ไฟล์นี้มาจากเว็บรุ่นใหม่กว่า');
   const photos={};if(j.photos&&typeof j.photos==='object')for(const k of Object.keys(j.photos).slice(0,1000))if(PID.test(k)&&okPhoto(j.photos[k]))photos[k]=j.photos[k];return{data:cleanCustom(j),photos,set:cleanSet(j.set),progress:cleanProg(j.progress)}}
 async function applyPack(k,replace){
-  if(replace){await Photos.clear();Custom.d=k.data;Object.assign(Store.d.set,k.set)}
+  if(replace){await Photos.clear();Custom.d=k.data;Object.assign(Store.d.set,k.set);lookNow=Store.d.set.look}
   else{const d=Custom.d,n=k.data;for(const w of n.words){const i=d.words.findIndex(x=>x.id===w.id||(x.cat===w.cat&&x.w===w.w));if(i>=0)d.words[i]={...w,id:d.words[i].id};else d.words.push(w)}Object.assign(d.edit,n.edit);d.del=[...new Set([...d.del,...n.del])];Object.assign(d.video,n.video)}
   let ok=true;for(const i in k.photos)ok=await Photos.put(i,k.photos[i])&&ok;
   if(k.progress){const g=k.progress,D=Store.d;if(replace){D.stickers=g.stickers;D.seen=g.seen;D.say=g.say}else{const s=new Set(D.stickers);D.stickers=[...g.stickers.filter(i=>!s.has(i)),...D.stickers].slice(-400);for(const i in g.seen)D.seen[i]=Math.max(D.seen[i]||0,g.seen[i]);for(const i in g.say)if(!D.say[i]||g.say[i].o+g.say[i].m>D.say[i].o+D.say[i].m)D.say[i]=g.say[i]}}
@@ -2770,8 +2932,9 @@ function tabData(p,c,open){
   $('#iT',p).onclick=()=>{const b=$('#iB',p);b.hidden=!b.hidden;if(!b.hidden)$('#iA',p).focus()};$('#iG',p).onclick=()=>take($('#iA',p).value)}
 
 /* ---------- แท็บ: ตั้งค่าทั่วไป (ของเดิมทั้งหมดอยู่ที่นี่) ---------- */
-function tabGen(p){TTS.scan();const v=l=>TTS.v[l]?'พร้อม':'ไม่พบเสียงในเครื่อง';
+function tabGen(p){TTS.scan();const v=l=>clipOk(l)?'พร้อม (เสียงครูที่บันทึกไว้)':TTS.v[l]?'พร้อม (เสียงของเครื่อง)':'ไม่พบเสียงในเครื่อง';
   p.innerHTML=`<h2>ตั้งค่า</h2>
+  <div id="sLook"></div>
   <label class="set"><span>เล่นทั้งห้อง (ครูกดตรวจ มีคำชวนพูดพร้อมกันและเรียกคนต่อไป)</span><input type="checkbox" id="sClass" ${S.classMode?'checked':''}></label>
   <label class="set"><span>ไม่ใช้ไมค์เลย ให้ผู้ใหญ่ตรวจ</span><input type="checkbox" id="sMan" ${S.manual?'checked':''}></label>
   <div class="set"><span>เสียงไทย: ${v('th')}</span><button type="button" class="tb s" id="tTh">ลองฟัง</button></div>
@@ -2781,11 +2944,12 @@ function tabGen(p){TTS.scan();const v=l=>TTS.v[l]?'พร้อม':'ไม่�
   <div class="set"><span>สติกเกอร์ในเครื่องนี้: ${Store.d.stickers.length} ดวง</span><button type="button" class="tb r" id="sClr">ล้างสมุด</button></div>
   <h3>วางไอคอนไว้บนหน้าจอ</h3><ul class="sub2" style="padding-left:20px;margin:0 0 14px"><li><b>iPad / iPhone:</b> เปิดด้วย Safari แตะปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”</li><li><b>Android:</b> เปิดด้วย Chrome แตะเมนู ⋮ แล้วเลือก “เพิ่มลงในหน้าจอหลัก”</li></ul>
   <p class="note">เว็บนี้ไม่ขอข้อมูลส่วนตัวและไม่บันทึกเสียง เก็บไว้ในเครื่องนี้เท่านั้น: สติกเกอร์ เพื่อนที่เลือก จำนวนครั้งที่เจอและพูดแต่ละคำ การตั้งค่า และคำ รูป ลิงก์วิดีโอที่ครูใส่เอง ระบบฟังเสียงเป็นของเบราว์เซอร์ อาจส่งเสียงไปแปลงเป็นข้อความทางอินเทอร์เน็ต ส่วนวิดีโอเล่นจาก YouTube</p>`;
+  $('#sLook',p).append(lookPick());
   $('#sClass',p).onchange=e=>{S.classMode=e.target.checked};$('#sMan',p).onchange=e=>{S.manual=e.target.checked};
-  $('#tTh',p).onclick=()=>{unlock();TTS.speak('สวัสดีจ้า กอ ไก่ ขอ ไข่')};$('#tEn',p).onclick=()=>{unlock();TTS.speak([en('Hello! A, apple.')])};
+  $('#tTh',p).onclick=()=>{unlock();TTS.speak([ln_('demo')])};$('#tEn',p).onclick=()=>{unlock();TTS.speak([en(DEMO_EN)])};
   const f=$('#sFull',p);if(f)f.onclick=fullscreen;
   let arm=0;$('#sClr',p).onclick=e=>{if(!arm){arm=1;e.target.textContent='แตะอีกครั้งเพื่อยืนยัน';return}Store.d.stickers=[];Store.save();e.target.textContent='ล้างแล้ว';e.target.disabled=true}}
-go('cover');
+Fresh.back();
 </script>
 </body>
 </html>

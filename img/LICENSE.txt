@@ -1,4 +1,4 @@
-Images in this folder are from Fluent Emoji (3D style) by Microsoft
+Images directly in this folder (not in p/, see p/CREDITS.txt) are from Fluent Emoji (3D style) by Microsoft
 https://github.com/microsoft/fluentui-emoji
 WebP conversion by LobeHub: npm @lobehub/fluent-emoji-3d 1.1.0 (MIT)
 
