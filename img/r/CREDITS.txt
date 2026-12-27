@@ -1,0 +1,5 @@
+Pictures in this folder are AI generated (not photographs of real people, animals or places).
+Made for this game with DreamShaper XL v2 Turbo (CreativeML Open RAIL++-M licence), then cut out and resized.
+https://huggingface.co/Lykon/dreamshaper-xl-v2-turbo
+
+ภาพในโฟลเดอร์นี้สร้างด้วย AI ไม่ใช่ภาพถ่ายของคน สัตว์ หรือสถานที่จริง
