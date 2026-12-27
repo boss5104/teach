@@ -449,6 +449,9 @@ svg{display:block;overflow:visible}
 .chip{min-height:52px;padding:0 18px;border-radius:26px;background:#fff;font-weight:700;font-size:16px;box-shadow:0 4px 0 rgba(74,47,36,.16);display:inline-flex;align-items:center;gap:8px}
 .chip[aria-pressed=true]{background:var(--ok);color:#fff}
 .yt{width:100%;height:100%;border-radius:28px;overflow:hidden;background:#101018;box-shadow:0 0 0 8px #fff,0 20px 28px -8px var(--deep)}
+.vidp{grid-template:minmax(0,1fr) auto/minmax(0,1fr);gap:18px}.vidp .area{padding:8px;container-type:size}
+@supports (width:1cqw){.vidp .yt{width:min(100cqw,177.78cqh);height:auto;aspect-ratio:16/9}}
+@media (orientation:landscape) and (max-height:560px){.vidp{grid-template:minmax(0,1fr)/minmax(0,1fr) auto}}
 .yt iframe{width:100%;height:100%;border:0;display:block}
 .vh{font-size:15px;text-align:center}
 /* ---------- โหมดครู ---------- */
@@ -2579,7 +2582,7 @@ const ytSrc=v=>`https://www.youtube-nocookie.com/embed/${v.id||'videoseries'}?re
 const ytFrame=v=>`<div class="yt"><iframe src="${ytSrc(v)}" title="วิดีโอ YouTube" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
 SCR.video=async c=>{
   const v=ytParse(Custom.d.video[S.cat.id]);if(!v)return go('games');
-  const e=scr(''),p=div('play tap');p.style.gridTemplate='minmax(0,1fr) auto/minmax(0,1fr)';e.append(p);const b=div('area',ytFrame(v)),r=div('btns'),x=btn('big',IC.play,'ไปเล่นเกมต่อ');x.id='vidGo';r.append(x);p.append(b,r);
+  const e=scr(''),p=div('play vidp');e.append(p);const b=div('area',ytFrame(v)),r=div('btns'),x=btn('big',IC.play,'ไปเล่นเกมต่อ');x.id='vidGo';r.append(x);p.append(b,r);
   if(location.protocol==='file:'||navigator.onLine===false)r.prepend(div('cap sub vh',location.protocol==='file:'?'YouTube ไม่ยอมเล่นเมื่อเปิดจากไฟล์ ให้เปิดผ่านเว็บ':'ต้องต่ออินเทอร์เน็ตก่อน'));
   await c.tap([x]);FX.pop();go('games')};
 
