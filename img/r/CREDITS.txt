@@ -3,3 +3,5 @@ Made for this game with DreamShaper XL v2 Turbo (CreativeML Open RAIL++-M licenc
 https://huggingface.co/Lykon/dreamshaper-xl-v2-turbo
 
 ภาพในโฟลเดอร์นี้สร้างด้วย AI ไม่ใช่ภาพถ่ายของคน สัตว์ หรือสถานที่จริง
+
+a-flag.webp, 1f3b5.webp (music note) and 1f4c4.webp (paper) were drawn with code for this game.
