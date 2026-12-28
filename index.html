@@ -123,6 +123,7 @@ svg{display:block;overflow:visible}
 .start svg{width:76px;height:76px;flex:none}
 .start.alt{background:#d1431f;box-shadow:0 7px 0 #8a2a10}
 .start.alt:active{box-shadow:0 2px 0 #8a2a10}
+.credit{flex:none;text-align:center;font-size:12.5px;line-height:1.35;font-weight:500;color:#1f4a35;pointer-events:none}
 .gear{position:absolute;right:12px;bottom:12px;z-index:15;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 18px;border-radius:20px;background:var(--paper);font-size:17px;box-shadow:0 3px 0 rgba(74,47,36,.2)}
 /* แผนที่ */
 .map .road{position:absolute;inset:0;width:100%;height:100%}
@@ -543,6 +544,8 @@ svg{display:block;overflow:visible}
 @media (orientation:landscape) and (max-height:430px){.cover{gap:4px}.cover h1{font-size:36px;line-height:1.3}.cover p{font-size:15px;margin-top:.5em}.cover .parade{flex:0 1 74px;min-height:0;height:74px}.cover .parade>*{height:100%}.starts{flex-wrap:nowrap;gap:12px}.start{min-height:72px;padding:4px 18px 4px 10px;font-size:20px;white-space:nowrap}.start svg{width:44px;height:44px}}
 @media (max-width:480px),(max-height:560px){.games .cap{font-size:13px!important}.games .tile{padding:5px;border-radius:26px;border-width:4px}}
 @media (max-width:480px){#bGear{width:60px;height:60px;padding:0;justify-content:center}#bGear span:not(.emo){display:none}#bGear .emo{font-size:30px}.pick{grid-template-columns:1fr 1fr}.pick label:last-child{grid-column:1/-1}.ib{width:70px;height:70px;border-radius:25px}.ib svg{width:50px;height:50px}#bGear{font-size:13px;padding:0 10px}.dots i{transform:scale(.8)}.dots{gap:2px}.bt{border-radius:20px;border-width:3px}.gear{font-size:14px}.rh .bud .buddy{max-height:26vh}.wl{grid-template-columns:repeat(2,minmax(0,1fr))}.hw{grid-template-columns:52px minmax(0,1fr)}.hw .fx{grid-column:1/-1}.fair{display:none}}
+.cover .parade{min-height:70px}
+@media (max-width:360px){.bar{gap:5px;padding:6px 5px}.ib,#bGear{width:54px;height:54px;border-radius:20px}.ib svg{width:40px;height:40px}.cover{gap:8px}.cover{gap:6px;padding-bottom:8px}.cover h1{font-size:34px;line-height:1.35}.cover p{font-size:15px}.start,.starts .start{min-height:72px}.start svg{width:50px;height:50px}.look button{font-size:13px;min-height:48px}.look button img{width:32px;height:32px}.cover .gear{min-height:48px}}
 @media (prefers-reduced-motion:reduce){.cloud,.fair .spin,.fair .cab,.rays,.gbox,.scr,.parade .buddy,.tap .area .tile>.pic,.card>.pic{animation:none!important}}
 </style>
 </head>
@@ -1988,7 +1991,10 @@ const PRE={},idle=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:1
 function preload(keys){idle(()=>{for(const k of keys)for(const m of String(k[0]==='<'?k:pic(k)).matchAll(/href="(img\/[^"]+)"/g))if(!PRE[m[1]]){const i=PRE[m[1]]=new Image();i.decoding='async';i.src=m[1]}})}
 /* ---------- เวอร์ชันใหม่ของเว็บ: ตรวจเองทุกนาที แล้วรีเฟรชเองตอนอยู่หน้าเมนู (ไม่ตัดเกมกลางคัน) และกลับมาหน้าเดิม ---------- */
 const BKEY='suansanuk-back',VKEY='suansanuk-ver';
-const Fresh={SAFE:/^(cover|friend|grade|lang|map|games)$/,lm:0,tag:'',ready:0,busy:false,touch:Date.now(),
+/* บังคับรีเฟรชทุกเครื่อง: เพิ่มเลขนี้ 1 แล้วอัปโหลด ทุกเครื่องที่เปิดเว็บค้างไว้จะรีเฟรชเองภายในราว 1 นาที แม้กำลังเล่นเกมอยู่
+   ถ้าไม่เพิ่มเลข เครื่องที่กำลังเล่นจะรอจนกลับหน้าเมนูก่อน */
+const FORCE=1;
+const Fresh={SAFE:/^(cover|friend|grade|lang|map|games)$/,lm:0,tag:'',ready:0,busy:false,force:false,touch:Date.now(),
   web:/^https?:$/.test(location.protocol),
   async head(){const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'});if(!r.ok)throw Error(r.status);return{lm:Date.parse(r.headers.get('last-modified')||'')||0,tag:r.headers.get('etag')||''}},
   async check(){if(!this.web||this.ready||this.busy||document.hidden||navigator.onLine===false)return;
@@ -1996,17 +2002,20 @@ const Fresh={SAFE:/^(cover|friend|grade|lang|map|games)$/,lm:0,tag:'',ready:0,bu
       /* เทียบกับวันที่ของไฟล์ที่เปิดอยู่จริง จึงรู้แม้เบราว์เซอร์เปิดหน้าเก่าจากแคช */
       if(!this.lm&&!this.tag){this.lm=Date.parse(document.lastModified)||Date.now();this.tag=h.tag}
       if(h.lm?h.lm>this.lm+1500:h.tag&&h.tag!==this.tag){let old='';try{old=sessionStorage.getItem(VKEY)}catch(e){}
-        const id=String(h.lm||h.tag);if(old===id)return;if(await this.pull()&&!this.ready){this.ready=id;this.idle()}}
+        const id=String(h.lm||h.tag);if(old===id)return;if(await this.pull()&&!this.ready){this.ready=id;if(this.force)this.now();else this.idle()}}
     }catch(e){}},
   /* หน้าเมนูที่ไม่มีใครแตะมาสักพักและไม่มีเสียงพูดค้าง */
   idle(){if(!this.ready||this.busy)return;if(cur&&this.SAFE.test(cur.name)&&!$('.dlg')&&!TTS.busy&&Date.now()-this.touch>5000)this.reload(cur.name,cur.a);else setTimeout(()=>this.idle(),1500)},
   due(name){return !!this.ready&&!this.busy&&navigator.onLine!==false&&this.SAFE.test(name)},
   /* โหลดหน้าใหม่ทั้งไฟล์มาเก็บไว้ก่อน รีเฟรชแล้วจึงขึ้นทันที */
-  async pull(){const r=await fetch(location.pathname,{cache:'reload'}),t=await r.text();return r.ok&&t.length>1000},
+  async pull(){const r=await fetch(location.pathname,{cache:'reload'}),t=await r.text(),ok=r.ok&&t.length>1000,m=ok&&t.match(/\nconst FORCE=(\d+);/);if(m&&+m[1]>FORCE)this.force=true;return ok},
+  /* รีเฟรชทันทีทุกหน้า บอกก่อน 4 วินาที รอเฉพาะตอนที่ผู้ใหญ่กำลังพิมพ์หรือเปิดกล่องข้อความอยู่ */
+  async now(){while(cur&&(cur.name==='teacher'||$('.dlg'))&&Date.now()-this.touch<20000)await sleep(1500);if(this.busy)return;toast('มีเวอร์ชันใหม่ กำลังรีเฟรชให้นะ');await sleep(4000);if(cur&&!this.busy)this.reload(cur.name,cur.a,'force')},
   async reload(name,a,how){if(this.busy)return;this.busy=true;
     /* เช็กก่อนว่าต่อเน็ตได้จริงแล้วค่อยรีเฟรช เด็กจะไม่เจอหน้าเสีย (ตอนเปลี่ยนหน้าไม่ต้องเช็ก เพราะโหลดของใหม่ไว้แล้ว) */
     if(how!=='go'){let ok=false;try{ok=await Promise.race([how==='man'?this.pull():this.head(),sleep(12000)])}catch(e){}
-      if(!ok||(how!=='man'&&(!cur||cur.name!==name))){this.busy=false;$('#bRef').classList.remove('spin');if(how==='man')toast('ตอนนี้ต่ออินเทอร์เน็ตไม่ได้ ลองรีเฟรชใหม่อีกครั้งนะ');else setTimeout(()=>this.idle(),ok?1500:60000);return}}
+      if(!ok||(!how&&(!cur||cur.name!==name))){this.busy=false;$('#bRef').classList.remove('spin');if(how==='man')toast('ตอนนี้ต่ออินเทอร์เน็ตไม่ได้ ลองรีเฟรชใหม่อีกครั้งนะ');else setTimeout(()=>this.force?this.now():this.idle(),ok?1500:60000);return}
+      if(cur){name=cur.name;a=cur.a}}
     TTS.stop();Mic.stop();
     try{if(this.ready)sessionStorage.setItem(VKEY,this.ready);sessionStorage.setItem(BKEY,JSON.stringify({at:Date.now(),name,from:a&&a.from,tab:name==='teacher'?T.tab:'',g:S.grade,l:S.lang,c:S.cat&&S.cat.id,k:S.classMode,m:S.manual,s:S.sound}))}catch(e){}
     location.reload()},
@@ -2014,12 +2023,12 @@ const Fresh={SAFE:/^(cover|friend|grade|lang|map|games)$/,lm:0,tag:'',ready:0,bu
   back(){let b=null;try{b=JSON.parse(sessionStorage.getItem(BKEY));sessionStorage.removeItem(BKEY)}catch(e){}
     if(!b||typeof b!=='object'||!(Date.now()-b.at<60000))return go('cover');
     if([1,2,3].includes(b.g))S.grade=b.g;if(b.l==='th'||b.l==='en')S.lang=b.l;S.classMode=!!b.k;S.manual=!!b.m;S.sound=b.s!==false;$('#bSound').innerHTML=S.sound?IC.on:IC.off;$('#bSound').setAttribute('aria-pressed',S.sound);
-    let n=this.SAFE.test(b.name)||b.name==='teacher'?b.name:'cover';const k=typeof b.c==='string'&&Object.prototype.hasOwnProperty.call(CATS,b.c)?CATS[b.c]:null;if(k&&k.lang===S.lang&&k.grade===S.grade)S.cat=k;else if(n==='games')n='map';
+    let n=this.SAFE.test(b.name)||b.name==='teacher'?b.name:/^(play|video)$/.test(b.name)?'games':'cover';const k=typeof b.c==='string'&&Object.prototype.hasOwnProperty.call(CATS,b.c)?CATS[b.c]:null;if(k&&k.lang===S.lang&&k.grade===S.grade)S.cat=k;else if(n==='games')n='map';
     go(n,n==='teacher'?{from:b.from==='map'?'map':'cover',tab:b.tab}:undefined)}};
 $('#bRef').innerHTML=IC.fresh;
 $('#bRef').onclick=()=>{unlock();FX.tap();if(navigator.onLine===false)return toast('ตอนนี้ไม่มีอินเทอร์เน็ต ยังรีเฟรชไม่ได้');$('#bRef').classList.add('spin');if(Fresh.web)Fresh.reload(cur.name,cur.a,'man');else location.reload()};
 for(const ev of['pointerdown','keydown','input'])document.addEventListener(ev,()=>{Fresh.touch=Date.now()},{capture:true,passive:true});
-setTimeout(()=>Fresh.check(),2500);setInterval(()=>Fresh.check(),60000);window.addEventListener('online',()=>Fresh.check());
+setTimeout(()=>Fresh.check(),2500);setInterval(()=>Fresh.check(),60000);window.addEventListener('online',()=>Fresh.check());document.addEventListener('visibilitychange',()=>{if(!document.hidden)Fresh.check()});
 $('#bBack').innerHTML=IC.back;$('#bAgain').innerHTML=IC.again;$('#bSound').innerHTML=IC.on;
 $('#bBack').onclick=()=>{FX.tap();BACK[cur.name]&&BACK[cur.name]()};
 holdBtn($('#bGear'),()=>go('teacher',{from:'map'}));
@@ -2067,13 +2076,31 @@ function dialog(html,acts,close){return new Promise(res=>{const d=div('dlg',`<di
 const VOICEHELP=l=>`<h2>สำหรับผู้ใหญ่: เครื่องนี้ยังไม่มีเสียงพูด${l==='th'?'ภาษาไทย':'ภาษาอังกฤษ'}</h2><p>เด็กจะฟังคำสั่งไม่ได้หรือได้ยินเสียงผิดภาษา ติดตั้งเสียงฟรีได้ดังนี้</p><ul><li><b>iPad / iPhone:</b> การตั้งค่า › การช่วยการเข้าถึง › เนื้อหาที่พูด (หรือ อ่านและพูด) › เสียง › ${l==='th'?'ไทย':'อังกฤษ (สหรัฐฯ)'}</li><li><b>Android:</b> ตั้งค่า › การแปลงข้อความเป็นคำพูด › ติดตั้งข้อมูลเสียง</li><li><b>Windows:</b> Settings › Time & language › Speech › Add voices</li></ul><p>ระหว่างนี้คุณครูอ่านคำใต้ภาพให้เด็กฟังแทนได้</p>`;
 async function voiceCheck(c,l){if(S.warned['v'+l])return;await Promise.race([Clips.ready,sleep(3000)]);c.chk();if(Clips.has(l==='th'?ln_('map'):en('The end!')))return;TTS.scan();for(let i=0;i<10&&!TTS.v[l];i++){await c.wait(150);TTS.scan()}if(TTS.v[l])return;S.warned['v'+l]=1;await dialog(VOICEHELP(l),[['เข้าใจแล้ว เล่นต่อ',1]]);c.chk()}
 
+/* ---------- ตัวนับผู้เข้าชม: 1 เครื่องนับ 1 ครั้ง ---------- */
+/* นับด้วยเครื่องหมายในเครื่อง ไม่ใช้เลขไอพี เพราะทุกเครื่องในโรงเรียนที่ใช้ Wi-Fi เดียวกันมีไอพีเดียวกัน จะนับรวมเหลือ 1
+   ส่งไปแค่คำสั่ง "บวก 1" ไม่ส่งชื่อ คะแนน หรือข้อมูลเด็ก ถ้าบริการนับล่ม เกมเล่นได้ตามปกติ */
+const Visit={URL:'https://abacus.jasoncameron.dev/',ID:'boss5104-teach/devices',KEY:'suansanuk-visit',n:0,tries:0,busy:false,ok:false,
+  html(){return this.n?`ผู้เข้าชม <b>${this.n.toLocaleString('en-US')}</b> เครื่อง · `:''},
+  show(){$$('.visit').forEach(e=>{e.innerHTML=this.html()})},
+  async ask(what){const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+    try{const r=await fetch(this.URL+what+'/'+this.ID,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal});return r.ok?+(await r.json()).value||0:0}finally{clearTimeout(t)}},
+  async run(){if(this.busy||this.ok||location.hostname!=='boss5104.github.io'||navigator.onLine===false)return;this.busy=true;
+    let old='',keep=true;try{old=localStorage.getItem(this.KEY)||'';if(!old)localStorage.setItem(this.KEY,'')}catch(e){keep=false}
+    if(old){this.n=+old||0;this.show()}
+    /* เครื่องที่จำค่าไม่ได้ (โหมดส่วนตัว) ดูยอดได้แต่ไม่บวก ยอดจะได้ไม่เกินจริง */
+    try{const n=await this.ask(old||!keep?'get':'hit');if(n){this.n=n;this.ok=true;if(keep)localStorage.setItem(this.KEY,String(n));this.show()}}catch(e){}
+    this.busy=false;
+    /* ทั้งห้องเปิดพร้อมกันอาจโดนบริการนับขอให้รอ ลองใหม่อีกไม่เกิน 3 ครั้งแบบไม่พร้อมกัน */
+    if(!this.ok&&++this.tries<4)setTimeout(()=>this.run(),20000+Math.random()*40000)}};
+setTimeout(()=>Visit.run(),1200);window.addEventListener('online',()=>Visit.run());
+
 /* ---------- หน้าจอหลัก ---------- */
 const SCR={};
 SCR.cover=async c=>{
   const e=scr('cover');
   e.innerHTML=`<div><h1>สวนสนุกช่างพูด</h1><p>เล่น ฟัง พูด ภาษาไทยและอังกฤษ สำหรับอนุบาล 1-3</p></div><div class="parade">${Object.keys(BUDDIES).map(b=>buddySVG(b)).join('')}</div>`;
   const s=div('starts'),a=btn('start alt',IC.all+'<span>เล่นทั้งห้อง<small>ครูพาเล่น ครูกดตรวจ</small></span>'),b=btn('start',IC.one+'<span>เล่นเอง<small>ใช้ไมค์ฟังเสียงเด็ก</small></span>');
-  a.id='startClass';b.id='startSolo';s.append(a,b);e.append(s);e.append(lookPick());e.append(gear());
+  a.id='startClass';b.id='startSolo';s.append(a,b);e.append(s);e.append(lookPick());e.append(gear());e.append(div('credit',`<span class="visit">${Visit.html()}</span>สร้างโดย boss'54`));
   c.repeat=()=>TTS.speak([ln_('cover')]);
   preload(Object.keys(GAMES).map(k=>'<'+GAMES[k].ic()));
   const x=await c.tap([a,b]);unlock();FX.enter();S.classMode=x===a;go('friend');
