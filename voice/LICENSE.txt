@@ -2,3 +2,5 @@ These voices are synthetic (AI generated). They were designed from a text descri
 
 Thai and English clips (voice/th, voice/en): synthesised with VoxCPM2 by OpenBMB, Apache License 2.0
 https://github.com/OpenBMB/VoxCPM
+
+Some Thai sentences were edited after synthesis (natural pauses between phrases and a wider pitch range, with Praat).
